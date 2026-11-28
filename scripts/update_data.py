@@ -523,6 +523,22 @@ def update_schedules(session, now=None):
         raise RuntimeError('Unrecognized official news index; previous data preserved')
 
     urls = parse_news_links(news_html)
+    # The /news index can lag behind the Media Center homepage after an
+    # operator publishes a same-day correction. Discover those newer
+    # "Оновлено графік..." articles as a supplement, never as a replacement.
+    try:
+        homepage_html = fetch(session, BASE + '/?lang=uk')
+        known_paths = {urlparse(item).path.rstrip('/') for item in urls}
+        for candidate in parse_news_links(homepage_html):
+            identity = urlparse(candidate).path.rstrip('/')
+            if identity not in known_paths:
+                urls.append(candidate)
+                known_paths.add(identity)
+    except (requests.RequestException, ValueError) as error:
+        # The news index remains authoritative enough to continue when the
+        # optional homepage request is unavailable.
+        LOG.warning('Optional homepage schedule discovery failed: %s',
+                    type(error).__name__)
     # Map each listing link to its advertised date. Failure of an unrelated old
     # article should not prevent a fresh, successful check from confirming that
     # no graph is announced for today/tomorrow.

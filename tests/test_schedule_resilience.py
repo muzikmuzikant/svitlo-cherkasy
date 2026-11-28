@@ -164,3 +164,70 @@ def test_21_november_official_article_with_split_16_hour_is_parsed():
     parsed = importer.parse_article(article, 'https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-21-lystopada')
     assert parsed['date'] == '2026-11-21'
     assert parsed['queues']['1.1'] == [(360, 480), (660, 840), (960, 1140), (1320, 1440)]
+
+
+def test_updated_article_found_on_homepage_supersedes_news_index_revision(monkeypatch, tmp_path):
+    monkeypatch.setattr(importer, 'DATA', tmp_path)
+    news = '''<html><head><title>Новини — Черкасиобленерго</title></head><body>
+    <a href="/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada">Графік погодинних відключень (ГПВ) на 28 листопада</a>
+    </body></html>'''
+    homepage = '''<html><body>
+    <a href="/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk">Оновлено графік погодинних відключень (ГПВ) на 28 листопада</a>
+    </body></html>'''
+    original = '''<html><body><div>28.11.2026 09:59</div>
+    <h1>Графік погодинних відключень (ГПВ) на 28 листопада</h1>
+    <p>Години відсутності електропостачання:</p>
+    <p>2.1 13:00 - 16:00, 19:00 - 22:00</p></body></html>'''
+    updated = '''<html><body><div>28.11.2026 15:09</div>
+    <h1>Оновлено графік погодинних відключень (ГПВ) на 28 листопада</h1>
+    <p>Години відсутності електропостачання:</p>
+    <p>2.1 13:00 - 16:00, 18:00 - 22:00</p></body></html>'''
+
+    def fake_fetch(session, url):
+        if url.endswith('/news?lang=uk'):
+            return news
+        if url.endswith('/?lang=uk'):
+            return homepage
+        if '/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada' in url:
+            return original
+        if '/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2' in url:
+            return updated
+        return '<html><body>No schedule article</body></html>'
+
+    monkeypatch.setattr(importer, 'fetch', fake_fetch)
+    result = importer.update_schedules(
+        None, now=datetime(2026, 11, 28, 18, 57, tzinfo=TZ)
+    )
+    day = next(item for item in result['days'] if item['date'] == '2026-11-28')
+    assert day['publishedAt'] == '2026-11-28T15:09+02:00'
+    assert day['source'].endswith('onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk')
+    assert day['queues']['2.1']['off'] == [['13:00', '16:00'], ['18:00', '22:00']]
+    assert result['reviewPending'] is False
+
+
+def test_homepage_discovery_failure_does_not_block_news_index_import(monkeypatch, tmp_path):
+    monkeypatch.setattr(importer, 'DATA', tmp_path)
+    news = '''<html><head><title>Новини — Черкасиобленерго</title></head><body>
+    <a href="/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada">Графік погодинних відключень (ГПВ) на 28 листопада</a>
+    </body></html>'''
+    original = '''<html><body><div>28.11.2026 09:59</div>
+    <h1>Графік погодинних відключень (ГПВ) на 28 листопада</h1>
+    <p>Години відсутності електропостачання:</p>
+    <p>2.1 13:00 - 16:00, 19:00 - 22:00</p></body></html>'''
+
+    def fake_fetch(session, url):
+        if url.endswith('/news?lang=uk'):
+            return news
+        if url.endswith('/?lang=uk'):
+            raise requests.ConnectionError('homepage unavailable')
+        if '/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada' in url:
+            return original
+        return '<html><body>No schedule article</body></html>'
+
+    monkeypatch.setattr(importer, 'fetch', fake_fetch)
+    result = importer.update_schedules(
+        None, now=datetime(2026, 11, 28, 18, 57, tzinfo=TZ)
+    )
+    day = next(item for item in result['days'] if item['date'] == '2026-11-28')
+    assert day['queues']['2.1']['off'] == [['13:00', '16:00'], ['19:00', '22:00']]
+    assert result['reviewPending'] is False
