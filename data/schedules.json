@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastChecked": "2026-11-28T12:37:01+02:00",
+  "lastChecked": "2026-11-28T19:05:32+02:00",
   "reviewPending": false,
   "unresolvedDates": [],
   "confirmedNoScheduleDates": [
@@ -1039,8 +1039,8 @@
     },
     {
       "date": "2026-11-28",
-      "publishedAt": "2026-11-28T09:59+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada?lang=uk",
+      "publishedAt": "2026-11-28T15:09+02:00",
+      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
       "verified": true,
       "queues": {
         "1.1": {
@@ -1048,7 +1048,7 @@
           "off": [
             [
               "12:30",
-              "15:30"
+              "16:00"
             ],
             [
               "19:00",
@@ -1073,7 +1073,7 @@
               "16:00"
             ],
             [
-              "19:00",
+              "18:00",
               "22:00"
             ]
           ]
@@ -1086,7 +1086,7 @@
               "17:00"
             ],
             [
-              "20:00",
+              "19:00",
               "22:00"
             ]
           ]
@@ -1095,15 +1095,11 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "12:00"
-            ],
-            [
               "15:00",
               "18:00"
             ],
             [
-              "21:00",
+              "20:00",
               "22:00"
             ]
           ]
@@ -1112,11 +1108,7 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "09:00",
-              "11:00"
-            ],
-            [
-              "16:00",
+              "15:30",
               "19:00"
             ]
           ]
@@ -1125,15 +1117,11 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:30",
-              "12:30"
-            ],
-            [
-              "15:30",
+              "15:00",
               "18:00"
             ],
             [
-              "21:00",
+              "20:00",
               "23:00"
             ]
           ]
@@ -1141,10 +1129,6 @@
         "4.2": {
           "knownFrom": "00:00",
           "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
             [
               "16:00",
               "19:00"
@@ -1159,11 +1143,7 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:30",
-              "12:30"
-            ],
-            [
-              "17:00",
+              "16:00",
               "20:00"
             ],
             [
@@ -1176,11 +1156,7 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:30",
-              "14:30"
-            ],
-            [
-              "18:00",
+              "17:00",
               "21:00"
             ]
           ]
@@ -1188,10 +1164,6 @@
         "6.1": {
           "knownFrom": "00:00",
           "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
             [
               "17:00",
               "20:00"
@@ -1206,18 +1178,14 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "15:00"
-            ],
-            [
               "18:00",
               "21:00"
             ]
           ]
         }
       },
-      "revisions": 2,
-      "planFingerprint": "fd81ec0fc4568b15d04e",
+      "revisions": 4,
+      "planFingerprint": "ec65cea2e4f60b3d6e90",
       "noScheduledOutages": [],
       "publications": [
         {
@@ -1241,6 +1209,42 @@
         {
           "publishedAt": "2026-11-28T09:59+02:00",
           "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada?lang=uk",
+          "queues": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "publishedAt": "2026-11-28T14:06+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-1?lang=uk",
+          "queues": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "publishedAt": "2026-11-28T15:09+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
           "queues": [
             "1.1",
             "1.2",
@@ -1397,6 +1401,26 @@
         "4.1",
         "5.1",
         "5.2",
+        "6.2"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "publishedAt": "2026-11-28T15:09+02:00",
+      "detectedAt": "2026-11-28T19:05:32+02:00",
+      "revisionId": "ec65cea2e4f60b3d6e90",
+      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
+      "queues": [
+        "1.1",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "6.1",
         "6.2"
       ]
     }
