@@ -1,29 +1,33 @@
 {
   "schemaVersion": 3,
-  "lastChecked": "2026-11-28T20:25:05+02:00",
+  "lastChecked": "2026-11-29T01:49:01+02:00",
   "reviewPending": false,
   "unresolvedDates": [],
   "confirmedNoScheduleDates": [
-    "2026-11-29"
+    "2026-11-30"
   ],
   "source": "https://www.cherkasyoblenergo.com/news",
   "days": [
     {
-      "date": "2026-11-23",
-      "publishedAt": "2026-11-23T19:40+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada-2?lang=uk",
+      "date": "2026-11-29",
+      "publishedAt": "2026-11-28T21:36+02:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-29-lystopada?lang=uk",
       "verified": true,
       "queues": {
         "1.1": {
           "knownFrom": "00:00",
           "off": [
             [
-              "17:00",
-              "20:00"
+              "10:00",
+              "12:00"
             ],
             [
-              "22:00",
-              "24:00"
+              "14:00",
+              "16:00"
+            ],
+            [
+              "20:00",
+              "22:00"
             ]
           ]
         },
@@ -31,368 +35,16 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "17:00",
-              "19:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
+              "10:00",
+              "12:00"
+            ],
             [
               "16:00",
-              "20:00"
+              "18:00"
             ],
             [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 4,
-      "planFingerprint": "f95946df3747d1ea4622",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-11-22T22:26+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-23T10:41+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-23T12:46+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-23T19:40+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada-2?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "publishedAt": "2026-11-24T22:50+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada-2?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
               "21:00",
               "23:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 4,
-      "planFingerprint": "c537464df7495d289d43",
-      "noScheduledOutages": [
-        "2.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "6.1"
-      ],
-      "publications": [
-        {
-          "publishedAt": "2026-11-23T20:45+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-24T14:19+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-24T19:50+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-24T22:50+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada-2?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.2",
-            "3.1",
-            "5.1",
-            "5.2",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "publishedAt": "2026-11-25T21:17+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-25-lystopada-1?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "22:00"
             ]
           ]
         },
@@ -400,282 +52,24 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "18:00",
-              "20:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": []
-        }
-      },
-      "revisions": 3,
-      "planFingerprint": "c9efe7cc56f9a989413a",
-      "noScheduledOutages": [
-        "1.1",
-        "6.2"
-      ],
-      "publications": [
-        {
-          "publishedAt": "2026-11-24T21:52+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-25-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-25T02:14+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-25-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-25T21:17+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-25-lystopada-1?lang=uk",
-          "queues": [
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "publishedAt": "2026-11-26T00:20+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-26-lystopada?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "00:00",
-              "02:00"
-            ],
-            [
-              "06:00",
-              "09:00"
-            ],
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "19:00",
-              "21:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "11:00"
-            ],
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "19:00",
-              "21:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "00:00",
-              "02:00"
-            ],
-            [
-              "06:00",
-              "09:00"
-            ],
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "18:00",
-              "20:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "10:00"
+              "10:00",
+              "12:00"
             ],
             [
               "14:00",
               "17:00"
             ],
             [
-              "19:00",
-              "21:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "02:00",
-              "04:00"
-            ],
-            [
-              "08:00",
-              "10:00"
-            ],
-            [
-              "15:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "04:00",
-              "06:00"
-            ],
-            [
-              "09:00",
-              "12:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
               "21:00",
               "23:00"
             ]
           ]
         },
-        "4.1": {
+        "2.2": {
           "knownFrom": "00:00",
           "off": [
             [
-              "02:00",
-              "04:00"
-            ],
-            [
-              "09:00",
+              "10:00",
               "12:00"
             ],
             [
@@ -688,45 +82,20 @@
             ]
           ]
         },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "04:00",
-              "06:00"
-            ],
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "5.1": {
+        "3.1": {
           "knownFrom": "00:00",
           "off": [
             [
               "10:00",
-              "13:00"
+              "12:00"
             ],
             [
               "16:00",
               "19:00"
-            ],
-            [
-              "23:00",
-              "24:00"
             ]
           ]
         },
-        "5.2": {
+        "3.2": {
           "knownFrom": "00:00",
           "off": [
             [
@@ -735,23 +104,10 @@
             ],
             [
               "12:00",
-              "15:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
               "14:00"
             ],
             [
-              "16:00",
+              "17:00",
               "20:00"
             ],
             [
@@ -760,7 +116,28 @@
             ]
           ]
         },
-        "6.2": {
+        "4.1": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "06:00",
+              "08:00"
+            ],
+            [
+              "12:00",
+              "14:00"
+            ],
+            [
+              "16:00",
+              "19:00"
+            ],
+            [
+              "23:00",
+              "24:00"
+            ]
+          ]
+        },
+        "4.2": {
           "knownFrom": "00:00",
           "off": [
             [
@@ -780,178 +157,17 @@
               "24:00"
             ]
           ]
-        }
-      },
-      "revisions": 2,
-      "planFingerprint": "3475e91a325f5490c467",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-11-25T22:25+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-26-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-26T00:20+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-26-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "publishedAt": "2026-11-27T12:28+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-27-lystopada?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "13:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
         },
         "5.1": {
           "knownFrom": "00:00",
           "off": [
             [
-              "11:00",
+              "12:00",
               "14:00"
             ],
             [
-              "17:00",
-              "20:00"
+              "18:00",
+              "21:00"
             ]
           ]
         },
@@ -959,11 +175,15 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "15:00"
+              "08:00",
+              "10:00"
             ],
             [
-              "18:00",
+              "14:00",
+              "17:00"
+            ],
+            [
+              "19:00",
               "21:00"
             ]
           ]
@@ -972,12 +192,16 @@
           "knownFrom": "00:00",
           "off": [
             [
+              "08:00",
+              "10:00"
+            ],
+            [
               "12:00",
               "14:00"
             ],
             [
-              "17:00",
-              "20:00"
+              "18:00",
+              "21:00"
             ]
           ]
         },
@@ -985,266 +209,27 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "13:00",
-              "15:00"
+              "08:00",
+              "10:00"
             ],
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 2,
-      "planFingerprint": "f886f611fc0cfe2460e5",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-11-26T22:09+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-27-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-27T12:28+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-27-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "publishedAt": "2026-11-28T15:09+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "12:30",
-              "16:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:30",
-              "17:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "18:00",
-              "22:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
             [
               "14:00",
-              "17:00"
+              "16:00"
             ],
             [
               "19:00",
               "22:00"
             ]
           ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:30",
-              "19:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "16:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "17:00",
-              "21:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
         }
       },
-      "revisions": 4,
-      "planFingerprint": "ec65cea2e4f60b3d6e90",
+      "revisions": 1,
+      "planFingerprint": "b4a574764fca2ae22803",
       "noScheduledOutages": [],
       "publications": [
         {
-          "publishedAt": "2026-11-27T20:42+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-28T09:59+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-28T14:06+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-11-28T15:09+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
+          "publishedAt": "2026-11-28T21:36+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-29-lystopada?lang=uk",
           "queues": [
             "1.1",
             "1.2",
@@ -1263,166 +248,5 @@
       ]
     }
   ],
-  "changes": [
-    {
-      "date": "2026-11-23",
-      "publishedAt": "2026-11-23T10:41+02:00",
-      "detectedAt": "2026-11-23T11:44:01+02:00",
-      "revisionId": "3b19ec41e4477904f741",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "4.1",
-        "5.1"
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "publishedAt": "2026-11-23T19:40+02:00",
-      "detectedAt": "2026-11-23T23:40:50+02:00",
-      "revisionId": "f95946df3747d1ea4622",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-23-lystopada-2?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "publishedAt": "2026-11-24T14:19+02:00",
-      "detectedAt": "2026-11-24T18:13:01+02:00",
-      "revisionId": "8e1ce6ed48019d852e63",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "publishedAt": "2026-11-24T22:50+02:00",
-      "detectedAt": "2026-11-25T02:43:05+02:00",
-      "revisionId": "c537464df7495d289d43",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-24-lystopada-2?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "publishedAt": "2026-11-25T21:17+02:00",
-      "detectedAt": "2026-11-26T04:11:31+02:00",
-      "revisionId": "c9efe7cc56f9a989413a",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-25-lystopada-1?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "publishedAt": "2026-11-27T12:28+02:00",
-      "detectedAt": "2026-11-27T13:09:34+02:00",
-      "revisionId": "f886f611fc0cfe2460e5",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-27-lystopada?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "publishedAt": "2026-11-28T09:59+02:00",
-      "detectedAt": "2026-11-28T12:37:01+02:00",
-      "revisionId": "fd81ec0fc4568b15d04e",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "5.1",
-        "5.2",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "publishedAt": "2026-11-28T15:09+02:00",
-      "detectedAt": "2026-11-28T19:05:32+02:00",
-      "revisionId": "ec65cea2e4f60b3d6e90",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-28-lystopada-2?lang=uk",
-      "queues": [
-        "1.1",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    }
-  ]
+  "changes": []
 }
