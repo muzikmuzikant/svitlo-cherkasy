@@ -108,6 +108,8 @@ def test_older_unreadable_article_does_not_block_newer_verified_revision(monkeyp
     def fake_fetch(session, url):
         if '/news?' in url:
             return UPDATED_AND_BASE_NEWS
+        if url.endswith('/?lang=uk'):
+            return '<html><body></body></html>'
         if 'onovleno-hrafik' in url:
             return updated
         if 'hrafik-pohodynnykh' in url:
@@ -136,6 +138,8 @@ def test_two_unreadable_articles_for_same_date_create_one_attention_item(monkeyp
     def fake_fetch(session, url):
         if '/news?' in url:
             return UPDATED_AND_BASE_NEWS
+        if url.endswith('/?lang=uk'):
+            return '<html><body></body></html>'
         if 'onovleno-hrafik' in url:
             return updated_broken
         if 'hrafik-pohodynnykh' in url:
