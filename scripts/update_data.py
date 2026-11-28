@@ -529,11 +529,16 @@ def update_schedules(session, now=None):
     try:
         homepage_html = fetch(session, BASE + '/?lang=uk')
         known_paths = {urlparse(item).path.rstrip('/') for item in urls}
+        homepage_added = 0
         for candidate in parse_news_links(homepage_html):
             identity = urlparse(candidate).path.rstrip('/')
             if identity not in known_paths:
                 urls.append(candidate)
                 known_paths.add(identity)
+                homepage_added += 1
+        if homepage_added:
+            LOG.info('Discovered %d additional schedule article(s) from official homepage',
+                     homepage_added)
     except (requests.RequestException, ValueError) as error:
         # The news index remains authoritative enough to continue when the
         # optional homepage request is unavailable.
