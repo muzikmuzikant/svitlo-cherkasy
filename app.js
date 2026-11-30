@@ -1199,10 +1199,27 @@ function checkNotifications(){
    }
   }
  }
- if(nativeAllowed&&prefs.tomorrow){
+ if(prefs.tomorrow){
   const nextDate=shiftDay(date,1),published=currentDay(nextDate);
-  if(safelyVerified(nextDate)&&published?.queues?.[a.queue]&&m>=19*60)
-   notify('🗓️ Графік на завтра',`Підчерга ${a.queue} · На ${formatDate(nextDate)}. Перегляньте години відключень.`,`tomorrow:${nextDate}`);
+  if(safelyVerified(nextDate)&&published?.queues?.[a.queue]&&m>=19*60){
+   // Inbox must not depend on Web Push delivery: the provider may accept a
+   // message while a device is offline, unsubscribed or otherwise unreachable.
+   // Use the same canonical ID as Railway/SW so a later Push merges, not duplicates.
+   const copy=window.SvitloNotificationText?.tomorrowCopy?.(a.queue,nextDate,published)||{
+    title:'🗓️ Графік на завтра',
+    body:'Підчерга '+a.queue+' · На '+formatDate(nextDate)+'. Перегляньте години відключень.',
+    content:'Графік на '+formatDate(nextDate)+' для підчерги '+a.queue+'. Перевірте години у вкладці «Графік».'
+   };
+   const inboxId=window.SvitloNotificationText?.dayId?.(a.queue,published)||('day:'+a.queue+':'+nextDate);
+   const inbox=window.SvitloInbox;
+   if(inbox?.add){
+    inbox.add({id:inboxId,kind:'schedule',title:copy.title,body:copy.body,content:copy.content,
+     at:window.SvitloNotificationText?.firstPublishedAt?.(published)||published.publishedAt||data.lastChecked})
+     .then(()=>window.SvitloInboxUI?.refresh?.())
+     .catch(error=>console.warn('Tomorrow schedule Inbox:',error));
+   }
+   if(nativeAllowed)notify(copy.title,copy.body,'tomorrow:'+nextDate);
+  }
  }
 }
 
