@@ -1211,12 +1211,16 @@ function checkNotifications(){
     content:'Графік на '+formatDate(nextDate)+' для підчерги '+a.queue+'. Перевірте години у вкладці «Графік».'
    };
    const inboxId=window.SvitloNotificationText?.dayId?.(a.queue,published)||('day:'+a.queue+':'+nextDate);
-   const inbox=window.SvitloInbox;
-   if(inbox?.add){
+   const inbox=window.SvitloInbox,inboxKey='inbox:'+inboxId;
+   if(inbox?.add&&!notified.has(inboxKey)){
+    notified.add(inboxKey);
     inbox.add({id:inboxId,kind:'schedule',title:copy.title,body:copy.body,content:copy.content,
      at:window.SvitloNotificationText?.firstPublishedAt?.(published)||published.publishedAt||data.lastChecked})
-     .then(()=>window.SvitloInboxUI?.refresh?.())
-     .catch(error=>console.warn('Tomorrow schedule Inbox:',error));
+     .then(()=>{
+      try{localStorage.setItem(SEEN,JSON.stringify([...notified].slice(-400)))}catch{}
+      window.SvitloInboxUI?.refresh?.();
+     })
+     .catch(error=>{notified.delete(inboxKey);console.warn('Tomorrow schedule Inbox:',error)});
    }
    if(nativeAllowed)notify(copy.title,copy.body,'tomorrow:'+nextDate);
   }
