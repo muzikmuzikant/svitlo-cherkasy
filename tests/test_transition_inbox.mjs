@@ -24,7 +24,7 @@ function run({minute=570,off=600,push=true,permission='denied',stale=false,revie
   clock:m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),
   formatDate:d=>d,
   currentDay:d=>d===today?{date:today,verified:true}:
-    (midnight&&d===dateTomorrow?{date:dateTomorrow,verified:true}:null),
+    ((midnight||tomorrowNotice)&&d===dateTomorrow?{date:dateTomorrow,verified:true,queues:{'1.1':{off:[]}},publishedAt:'2026-10-13T20:25:00+03:00'}:null),
   isOfflineMode:()=>false,navigator:{onLine:true},
   notify:(...x)=>native.push(x),
   notifyEmergencyEvent(){},console
