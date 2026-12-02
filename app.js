@@ -1493,10 +1493,36 @@ fillQueueSelect();
  // Keep first-render placeholders completely behind the launch screen.
  render();
  async function finishInitialLoad(){
-   // A cold offline iPhone launch must never wait for network or auxiliary
-   // requests to settle. Refresh continues behind the cached interface.
    let bootTimer=null;
+   const hideBootScreen=()=>{
+     const splash=$('appBootScreen');
+     if(splash){
+       splash.classList.add('is-complete');
+       // iOS can skip transitionend while waking up a previously closed PWA.
+       setTimeout(()=>{splash.hidden=true},350);
+     }
+   };
    try{
+     // CacheStorage is asynchronous. Hydrate it BEFORE deciding that no
+     // schedule is available; otherwise a cold offline PWA can briefly render
+     // an empty state even though the previous schedule is on this device.
+     const cached=await Promise.race([
+       readCachedSchedule(),
+       new Promise(resolve=>{bootTimer=setTimeout(()=>resolve(null),1200)})
+     ]);
+     if(cached){
+       data=retainWeeklySchedules(cached,data);
+       hasCheckedOnce=true;
+       lastSyncFailed=navigator.onLine===false;
+       render();
+       hideBootScreen();
+       // Network refresh runs after the saved schedule is already visible.
+       refreshData().catch(error=>console.warn('Background schedule refresh:',error));
+       return;
+     }
+     // No device snapshot exists yet: allow a bounded first network load,
+     // but never keep the PWA launch screen waiting on auxiliary requests.
+     if(bootTimer!==null){clearTimeout(bootTimer);bootTimer=null}
      const refresh=refreshData();
      const deadline=new Promise(resolve=>{
        bootTimer=setTimeout(()=>resolve('boot-timeout'),navigator.onLine===false?350:1800);
@@ -1512,12 +1538,7 @@ fillQueueSelect();
      try{render()}catch(renderError){console.warn('Initial fallback render:',renderError)}
    }finally{
      if(bootTimer!==null)clearTimeout(bootTimer);
-     const splash=$('appBootScreen');
-     if(splash){
-       splash.classList.add('is-complete');
-       // iOS can skip transitionend while waking up a previously closed PWA.
-       setTimeout(()=>{splash.hidden=true},350);
-     }
+     hideBootScreen();
    }
  }
  finishInitialLoad();
