@@ -15,7 +15,7 @@ const legacy=safeJSON('svitlo-addresses-v3',safeJSON('svitlo-addresses-v2',[]));
 let addresses=safeJSON(STORE,Array.isArray(legacy)?legacy:[]), prefs=Object.assign({primaryId:null,off:true,on:true,changes:true,tomorrow:true,emergency:true},safeJSON(PREF,{}));
 let previewQueue=null;
 let pushHealthLast=0,pushHealthBusy=null;
-let pushActive=('Notification' in window&&Notification.permission==='granted'&&localStorage.getItem(PUSH_CONSENT)==='yes'), emergency={events:[],lastChecked:null},overrides={schedules:{days:[]},addresses:{},emergency:{events:[]}},data={days:[],changes:[]},index={keys:{},streets:{},localities:{}},active='home',daySelected=null,editId=null,suggestion=null,toastTimeout=null,lastPub=null,pushConfig=null,swRegistration=null,notified=new Set(safeJSON(SEEN,[])),lastRefresh=0,hasCheckedOnce=false,lastDownloadAt=null,lastSyncFailed=false,refreshInFlight=null;
+let pushActive=('Notification' in window&&Notification.permission==='granted'&&localStorage.getItem(PUSH_CONSENT)==='yes'), emergency={events:[],lastChecked:null},overrides={schedules:{days:[]},addresses:{},emergency:{events:[]}},data={days:[],changes:[]},index={keys:{},streets:{},localities:{}},active='home',daySelected=null,editId=null,suggestion=null,toastTimeout=null,lastPub=null,pushConfig=null,swRegistration=null,notified=new Set(safeJSON(SEEN,[])),lastRefresh=0,hasCheckedOnce=false,lastDownloadAt=null,lastSyncFailed=false,refreshInFlight=null,liveScheduleEvents=null;
 // Lightweight schedule checks can run every minute without redownloading address maps.
 const AUTO_SCHEDULE_CHECK_MS=60_000, AUXILIARY_REFRESH_MS=5*60_000;
 let lastAuxiliaryRefresh=0;
@@ -1337,10 +1337,26 @@ async function checkPushDelivery(force=false){
  })();
  try{return await pushHealthBusy}finally{pushHealthBusy=null;renderSettings()}
 }
+function connectLiveScheduleEvents(){
+ if(!pushConfig?.apiBase||typeof EventSource!=='function')return;
+ const endpoint=new URL('/api/events',pushConfig.apiBase).href;
+ if(liveScheduleEvents?.url===endpoint)return;
+ try{
+  liveScheduleEvents?.close();
+  const source=new EventSource(endpoint);
+  source.addEventListener('schedules',()=>{
+   // The server has a newer verified snapshot. Refresh even if the normal
+   // 7-second throttle or a request already in flight would suppress polling.
+   window.dispatchEvent(new Event('svitlo:live-schedules'));
+  });
+  liveScheduleEvents=source;
+ }catch(error){console.warn('Live schedule updates unavailable:',error)}
+}
 async function getPushConfig(){
  try{
   const r=await fetch('./push-config.json',{cache:'no-store'});
   if(r.ok){const c=await r.json();if(/^https:\/\/[^\s]+$/.test(c?.apiBase||'')&&typeof c.publicKey==='string'&&/^[A-Za-z0-9_-]{87}$/.test(c.publicKey))pushConfig=c}
+  if(pushConfig)connectLiveScheduleEvents();
   if(pushConfig&&'Notification' in window&&Notification.permission==='granted'&&localStorage.getItem(PUSH_CONSENT)!=='no'){
    // Existing subscribers are migrated; new users must tap the consent button.
    const existing=await (await getPushRegistration()).pushManager.getSubscription();
@@ -1563,7 +1579,13 @@ function calendarMinuteTick(){
 calendarMinuteTick();
 setInterval(paintCalendarClock,30_000);
 setInterval(()=>{if(!document.hidden)refreshData()},AUTO_SCHEDULE_CHECK_MS);
-window.addEventListener('svitlo:live-schedules',()=>{lastRefresh=0;refreshData().catch(console.warn)});
+window.addEventListener('svitlo:live-schedules',()=>{
+ const pending=refreshInFlight;
+ Promise.resolve(pending).catch(()=>{}).then(()=>{
+  lastRefresh=0;
+  return refreshData(true);
+ }).catch(error=>console.warn('Live schedule refresh:',error));
+});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyCalendarCutover();render();refreshData();checkNotifications()}});
 window.addEventListener('online',()=>{
   renderFreshness();
