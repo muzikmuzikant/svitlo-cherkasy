@@ -1071,6 +1071,10 @@ async function refreshData(manual=false){
        if(saved)data=saved;
      }catch(e){console.warn('Offline schedule recovery:',e)}
    }
+   // Publish the schedule to the visible UI immediately. Address catalogues,
+   // corrections and other auxiliary sources must never delay a new timetable.
+   hasCheckedOnce=true;
+   render();
    const refreshAuxiliary=manual||!lastAuxiliaryRefresh||Date.now()-lastAuxiliaryRefresh>=AUXILIARY_REFRESH_MS;
    if(refreshAuxiliary){
    lastAuxiliaryRefresh=Date.now();
@@ -1583,7 +1587,7 @@ window.addEventListener('svitlo:live-schedules',()=>{
  const pending=refreshInFlight;
  Promise.resolve(pending).catch(()=>{}).then(()=>{
   lastRefresh=0;
-  return refreshData(true);
+  return refreshData();
  }).catch(error=>console.warn('Live schedule refresh:',error));
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyCalendarCutover();render();refreshData();checkNotifications()}});
