@@ -186,7 +186,7 @@ def test_queue_labels_tolerate_whitespace_around_the_separator_without_false_mat
 
 def test_spaced_and_normal_queue_label_duplicate_is_rejected():
     raw = html()
-    raw = raw.replace('</body>', '<p>2 . 1 12:00 - 13:00</p></body>')
+    raw = raw.replace('<p>Свою чергу можна дізнатися', '<p>2 . 1 12:00 - 13:00</p><p>Свою чергу можна дізнатися')
     assert parse_article(raw, 'https://www.cherkasyoblenergo.com/media/duplicate-queue') is None
 
 
