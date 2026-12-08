@@ -1416,7 +1416,10 @@ async function enableNotifications(){
 // An iOS permission change can happen in system Settings while the PWA is suspended.
 function refreshOnForeground(){
  const pending=refreshInFlight;
- Promise.resolve(pending).catch(()=>{}).then(()=>refreshData(true)).catch(error=>console.warn('Foreground schedule refresh:',error));
+ Promise.resolve(pending).catch(()=>{}).then(()=>{
+  lastRefresh=0;
+  return refreshData();
+ }).catch(error=>console.warn('Foreground schedule refresh:',error));
 }
 window.addEventListener('focus',()=>{updatePushInvite();checkPushDelivery().catch(console.warn);if(!document.hidden)refreshOnForeground()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updatePushInvite();checkNotifications();checkPushDelivery().catch(console.warn)}});
