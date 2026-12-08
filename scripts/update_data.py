@@ -26,7 +26,7 @@ TZ = ZoneInfo('Europe/Kyiv')
 QUEUE = [f'{i}.{j}' for i in range(1, 7) for j in (1, 2)]
 UA_MONTHS = dict(zip('січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(),range(1,13)))
 HEADLINE_DATE = re.compile(r'на\s+(\d{1,2})\s+('+'|'.join(UA_MONTHS)+r')',re.I)
-QUEUE_START = re.compile(r'(?<!\d)([1-6]\.[12])(?:\s*\.)?\s*[-–—:]?\s*(?=(?:(?:з|із|від)\s+)?(?:\d{1,2}[:.]\d{2}|відсут|не\s+відключ|без\s+відключ))',re.I)
+QUEUE_START = re.compile(r'(?<!\d)([1-6]\s*\.\s*[12])(?:\s*\.)?\s*[-–—:]?\s*(?=(?:(?:з|із|від)\s+)?(?:\d{1,2}[:.]\d{2}|відсут|не\s+відключ|без\s+відключ))',re.I)
 INTERVAL = re.compile(r'(?<!\d)([01]?\d|2[0-4])[:.]([0-5]\d)\s*(?:[–—−-]|до)\s*([01]?\d|2[0-4])[:.]([0-5]\d)',re.I)
 PUB_TS = re.compile(r'(?<!\d)(\d{2}\.\d{2}\.20\d\d)\s+(\d{1,2}:\d{2})')
 PDF_LINK = re.compile(r'\.pdf(?:\?.*)?$',re.I)
@@ -245,6 +245,12 @@ def parse_hourly_queue_rows(text):
         result[queue] = merged
     return result
 
+def normalize_queue_id(value):
+    """Normalize only explicit 1–6 dot 1–2 queue labels, tolerating CMS spacing."""
+    queue = re.sub(r'\s+', '', str(value))
+    return queue if queue in QUEUE else None
+
+
 def parse_article(html,url,reference=None):
     soup=BeautifulSoup(html,'html.parser')
     header=soup.find('h1')
@@ -315,7 +321,7 @@ def parse_article(html,url,reference=None):
         text=re.sub(r'(?<!\d)(\d{1,2})\s*:\s*([0-5])\s+([0-9])(?!\d)', r'\1:\2\3', text)
         heading_pos=text.lower().find(heading)
         table_text=text[heading_pos+len(heading):] if heading_pos>=0 else text
-        if len(set(m.group(1) for m in QUEUE_START.finditer(table_text))) < 3:
+        if len({normalize_queue_id(m.group(1)) for m in QUEUE_START.finditer(table_text)} - {None}) < 3:
             return None
     body=re.split(r'Тимчасові\s+індивідуальні\s+графіки|Свою\s+чергу|Перелік\s+адрес|Чат-боти|Сторінка\s+у\s+Telegram|Відключення\s+електроенергії\s+можуть',table_text,maxsplit=1,flags=re.I)[0]
     layout_marker=re.search(
@@ -335,7 +341,8 @@ def parse_article(html,url,reference=None):
                 'source':url,'queues':hourly_queues}
     found=list(QUEUE_START.finditer(body))
     if not found:return None
-    if len({x.group(1) for x in found})!=len(found):return None
+    queue_ids=[normalize_queue_id(match.group(1)) for match in found]
+    if any(queue is None for queue in queue_ids) or len(set(queue_ids))!=len(queue_ids):return None
     queues={}
     for i,m in enumerate(found):
         part=body[m.end():found[i+1].start() if i+1<len(found) else len(body)]
@@ -346,7 +353,7 @@ def parse_article(html,url,reference=None):
             periods.append((start,end))
         # Explicit 'not disconnected' text means known schedule with no outages.
         explicitly_none=bool(re.search(r'не\s+відключ|без\s+відключ|відключення\s+не\s+передбач',part,re.I))
-        if periods or explicitly_none:queues[m.group(1)]=periods
+        if periods or explicitly_none:queues[queue_ids[i]]=periods
         else:return None
     return {'date':day,'publishedAt':pub.isoformat(timespec='minutes'),'source':url,'queues':queues}
 
