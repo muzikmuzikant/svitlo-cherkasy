@@ -212,3 +212,21 @@ def test_december_8_latest_official_snapshot_matches_all_twelve_queues():
     }
     assert {queue: day['queues'][queue]['off'] for queue in expected} == expected
 
+def test_time_ranges_tolerate_arbitrary_spacing_around_dash_and_colon():
+    variants = [
+        '12:00-13:00',
+        '12:00- 13:00',
+        '12:00 -13:00',
+        '12:00 - 13:00',
+        '12:00-13: 00',
+        '12 :00 - 13:00',
+        '12: 00 - 13 : 00',
+    ]
+    ranges = {queue: variants[index % len(variants)] for index, queue in enumerate(Q)}
+    parsed = parse_article(
+        html(date='9 грудня', ts='08.12.2026 20:10', ranges=ranges),
+        'https://www.cherkasyoblenergo.com/media/spacing-in-time-ranges',
+    )
+    assert parsed is not None
+    assert len(parsed['queues']) == 12
+    assert all(parsed['queues'][queue] == [(720, 780)] for queue in Q)
