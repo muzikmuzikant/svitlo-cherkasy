@@ -1414,7 +1414,11 @@ async function enableNotifications(){
  }finally{renderSettings();updatePushInvite()}
 }
 // An iOS permission change can happen in system Settings while the PWA is suspended.
-window.addEventListener('focus',()=>{updatePushInvite();checkPushDelivery().catch(console.warn);if(!document.hidden)refreshData().catch(console.warn)});
+function refreshOnForeground(){
+ const pending=refreshInFlight;
+ Promise.resolve(pending).catch(()=>{}).then(()=>refreshData(true)).catch(error=>console.warn('Foreground schedule refresh:',error));
+}
+window.addEventListener('focus',()=>{updatePushInvite();checkPushDelivery().catch(console.warn);if(!document.hidden)refreshOnForeground()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updatePushInvite();checkNotifications();checkPushDelivery().catch(console.warn)}});
 // All subqueue charts use the same verified minute timelines as normal schedules.
 window.SvitloAllQueuesSource={
@@ -1583,6 +1587,9 @@ function calendarMinuteTick(){
 calendarMinuteTick();
 setInterval(paintCalendarClock,30_000);
 setInterval(()=>{if(!document.hidden)refreshData()},AUTO_SCHEDULE_CHECK_MS);
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',event=>{
+ if(event.data?.type==='SVITLO_SCHEDULE_UPDATED'&&!document.hidden)refreshOnForeground();
+});
 window.addEventListener('svitlo:live-schedules',()=>{
  const pending=refreshInFlight;
  Promise.resolve(pending).catch(()=>{}).then(()=>{
@@ -1590,7 +1597,7 @@ window.addEventListener('svitlo:live-schedules',()=>{
   return refreshData();
  }).catch(error=>console.warn('Live schedule refresh:',error));
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyCalendarCutover();render();refreshData();checkNotifications()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyCalendarCutover();render();refreshOnForeground();checkNotifications()}});
 window.addEventListener('online',()=>{
   renderFreshness();
   refreshData(true);
