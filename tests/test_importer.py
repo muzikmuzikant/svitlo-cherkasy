@@ -171,3 +171,44 @@ def test_non_cherkasy_branches_are_not_added_to_the_current_address_scope(monkey
     sections = extract_sections(b'%PDF-fake')
     assert 'Слобода' in sections
     assert 'Умань' not in sections
+
+
+def test_queue_labels_tolerate_whitespace_around_the_separator_without_false_matches():
+    raw = html()
+    for queue in Q:
+        raw = raw.replace(f'<p>{queue} ', f'<p>{queue.split(".")[0]} . {queue.split(".")[1]} ')
+    raw = raw.replace('</body>', '<p>Версія 2 . 1 у примітці, без годин графіка.</p></body>')
+    parsed = parse_article(raw, 'https://www.cherkasyoblenergo.com/media/spaced-queue-labels')
+    assert parsed is not None
+    assert len(parsed['queues']) == 12
+    assert parsed['queues']['2.1'] == [(480, 600), (1200, 1320)]
+
+
+def test_spaced_and_normal_queue_label_duplicate_is_rejected():
+    raw = html()
+    raw = raw.replace('</body>', '<p>2 . 1 12:00 - 13:00</p></body>')
+    assert parse_article(raw, 'https://www.cherkasyoblenergo.com/media/duplicate-queue') is None
+
+
+def test_december_8_latest_official_snapshot_matches_all_twelve_queues():
+    import json
+    from pathlib import Path
+    document = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'schedules.json').read_text('utf8'))
+    day = next(item for item in document['days'] if item['date'] == '2026-12-08')
+    assert day['publishedAt'] == '2026-12-08T12:37+02:00'
+    expected = {
+        '1.1': [['11:00','14:00'],['16:00','20:00'],['22:00','24:00']],
+        '1.2': [['11:00','15:00'],['17:00','20:00'],['23:00','24:00']],
+        '2.1': [['11:00','14:00'],['17:00','20:00'],['22:00','24:00']],
+        '2.2': [['11:00','14:00'],['17:00','20:00'],['23:00','24:00']],
+        '3.1': [['12:00','15:00'],['18:00','21:00']],
+        '3.2': [['13:00','17:00'],['19:00','22:00']],
+        '4.1': [['12:00','16:00'],['18:00','21:00']],
+        '4.2': [['14:00','17:00'],['20:00','23:00']],
+        '5.1': [['14:00','17:00'],['20:00','22:00']],
+        '5.2': [['15:00','18:00'],['21:00','24:00']],
+        '6.1': [['14:00','18:00'],['20:00','22:00']],
+        '6.2': [['15:00','19:00'],['21:00','23:00']],
+    }
+    assert {queue: day['queues'][queue]['off'] for queue in expected} == expected
+
