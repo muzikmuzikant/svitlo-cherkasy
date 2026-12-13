@@ -1,348 +1,53 @@
 {
   "schemaVersion": 3,
-  "lastChecked": "2026-12-12T12:35:36+02:00",
+  "lastChecked": "2026-12-13T04:14:10+02:00",
   "reviewPending": false,
   "unresolvedDates": [],
   "confirmedNoScheduleDates": [
-    "2026-12-13"
+    "2026-12-14"
   ],
   "source": "https://www.cherkasyoblenergo.com/news",
   "days": [
     {
-      "date": "2026-12-07",
-      "publishedAt": "2026-12-07T17:17+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-3?lang=uk",
+      "date": "2026-12-13",
+      "publishedAt": "2026-12-12T23:26+02:00",
+      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-13-hrudnya?lang=uk",
       "verified": true,
       "queues": {
         "1.1": {
           "knownFrom": "00:00",
           "off": [
             [
-              "16:00",
-              "20:00"
+              "02:00",
+              "04:00"
             ],
             [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "17:00",
-              "21:00"
+              "06:00",
+              "08:00"
             ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "16:00",
-              "20:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "17:00",
-              "21:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "22:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "23:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "22:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "23:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:30",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 5,
-      "planFingerprint": "ad8f88c389897ba44b3a",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-12-06T20:10+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-07T08:33+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-07T09:10+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-07T14:00+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-2?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-07T17:17+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-3?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "publishedAt": "2026-12-08T12:37+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya-2?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "16:00",
-              "20:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "15:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
             [
               "12:00",
               "15:00"
             ],
             [
               "18:00",
-              "21:00"
+              "20:00"
             ]
           ]
         },
-        "3.2": {
+        "1.2": {
           "knownFrom": "00:00",
           "off": [
             [
-              "13:00",
+              "02:00",
+              "05:00"
+            ],
+            [
+              "08:00",
+              "11:00"
+            ],
+            [
+              "14:00",
               "17:00"
             ],
             [
@@ -351,584 +56,18 @@
             ]
           ]
         },
-        "4.1": {
+        "2.1": {
           "knownFrom": "00:00",
           "off": [
+            [
+              "00:00",
+              "02:00"
+            ],
             [
               "12:00",
               "16:00"
             ],
             [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 4,
-      "planFingerprint": "6f39c3550997663e5f75",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-12-07T21:26+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-08T07:27+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-08T07:44+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-08T12:37+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya-2?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ],
-      "manualEntry": true
-    },
-    {
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-09T12:22+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-9-hrudnya?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "18:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "15:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "12:00",
-              "15:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "12:30",
-              "16:00"
-            ],
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "13:00",
-              "17:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "12:00",
-              "15:00"
-            ],
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 2,
-      "planFingerprint": "79ed3457a3a2e5d8e487",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-12-08T21:25+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-9-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-09T12:22+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-9-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "publishedAt": "2026-12-10T21:54+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-10-hrudnya?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "20:00",
-              "24:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": []
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "18:00",
-              "22:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 2,
-      "planFingerprint": "80abfe59a2df0dcc2d2f",
-      "noScheduledOutages": [
-        "3.2",
-        "5.1",
-        "5.2"
-      ],
-      "publications": [
-        {
-          "publishedAt": "2026-12-09T21:45+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-10-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-10T21:54+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-10-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "4.1",
-            "4.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "publishedAt": "2026-12-11T06:35+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-11-hrudnya-1?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "15:00",
-              "18:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "18:00"
-            ],
-            [
               "20:00",
               "22:00"
             ]
@@ -938,375 +77,11 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "13:00"
+              "02:00",
+              "04:00"
             ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "23:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "07:00",
-              "08:00"
-            ],
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "06:00",
-              "08:00"
-            ],
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "06:00",
-              "08:00"
-            ],
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "06:00",
-              "08:00"
-            ],
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "06:00",
-              "08:00"
-            ],
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "5.2": {
-          "knownFrom": "00:00",
-          "off": [
             [
               "08:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        },
-        "6.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "10:00"
-            ],
-            [
-              "13:00",
-              "16:00"
-            ],
-            [
-              "18:00",
-              "21:00"
-            ]
-          ]
-        },
-        "6.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "19:00",
-              "22:00"
-            ]
-          ]
-        }
-      },
-      "revisions": 3,
-      "planFingerprint": "caaa17b935d8e9a5ddab",
-      "noScheduledOutages": [],
-      "publications": [
-        {
-          "publishedAt": "2026-12-10T21:20+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-11-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-10T23:39+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-11-hrudnya?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        },
-        {
-          "publishedAt": "2026-12-11T06:35+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-11-hrudnya-1?lang=uk",
-          "queues": [
-            "1.1",
-            "1.2",
-            "2.1",
-            "2.2",
-            "3.1",
-            "3.2",
-            "4.1",
-            "4.2",
-            "5.1",
-            "5.2",
-            "6.1",
-            "6.2"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "publishedAt": "2026-12-12T08:50+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-12-hrudnya?lang=uk",
-      "verified": true,
-      "queues": {
-        "1.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "08:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "23:00"
-            ]
-          ]
-        },
-        "1.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "16:00",
-              "18:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "2.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "09:00",
-              "11:00"
-            ],
-            [
-              "14:00",
-              "17:00"
-            ],
-            [
-              "20:00",
-              "22:00"
-            ]
-          ]
-        },
-        "2.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "10:00",
-              "13:00"
-            ],
-            [
-              "16:00",
-              "19:00"
-            ],
-            [
-              "21:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "19:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "3.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ]
-          ]
-        },
-        "4.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "19:00"
-            ],
-            [
-              "22:00",
-              "24:00"
-            ]
-          ]
-        },
-        "4.2": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "11:00",
-              "14:00"
-            ],
-            [
-              "17:00",
-              "20:00"
-            ],
-            [
-              "23:00",
-              "24:00"
-            ]
-          ]
-        },
-        "5.1": {
-          "knownFrom": "00:00",
-          "off": [
-            [
-              "06:00",
               "10:00"
             ],
             [
@@ -1319,19 +94,124 @@
             ]
           ]
         },
+        "3.1": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "02:00",
+              "04:00"
+            ],
+            [
+              "08:00",
+              "10:00"
+            ],
+            [
+              "15:00",
+              "18:00"
+            ]
+          ]
+        },
+        "3.2": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "04:00",
+              "06:00"
+            ],
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "15:00",
+              "18:00"
+            ],
+            [
+              "21:00",
+              "24:00"
+            ]
+          ]
+        },
+        "4.1": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "02:00",
+              "05:00"
+            ],
+            [
+              "08:00",
+              "10:00"
+            ],
+            [
+              "14:00",
+              "18:00"
+            ],
+            [
+              "22:00",
+              "24:00"
+            ]
+          ]
+        },
+        "4.2": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "04:00",
+              "06:00"
+            ],
+            [
+              "10:00",
+              "13:00"
+            ],
+            [
+              "16:00",
+              "19:00"
+            ],
+            [
+              "21:00",
+              "24:00"
+            ]
+          ]
+        },
+        "5.1": {
+          "knownFrom": "00:00",
+          "off": [
+            [
+              "00:00",
+              "02:00"
+            ],
+            [
+              "06:00",
+              "08:00"
+            ],
+            [
+              "10:00",
+              "12:00"
+            ],
+            [
+              "17:00",
+              "20:00"
+            ]
+          ]
+        },
         "5.2": {
           "knownFrom": "00:00",
           "off": [
             [
-              "08:00",
-              "11:00"
+              "00:00",
+              "02:00"
             ],
             [
-              "14:00",
-              "17:00"
+              "05:00",
+              "08:00"
             ],
             [
-              "19:00",
+              "12:00",
+              "15:00"
+            ],
+            [
+              "18:00",
               "21:00"
             ]
           ]
@@ -1340,16 +220,24 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "08:00",
-              "10:00"
+              "00:00",
+              "02:00"
             ],
             [
-              "13:00",
-              "16:00"
+              "04:00",
+              "06:00"
             ],
             [
-              "18:00",
-              "21:00"
+              "10:00",
+              "12:00"
+            ],
+            [
+              "16:00",
+              "19:00"
+            ],
+            [
+              "22:00",
+              "24:00"
             ]
           ]
         },
@@ -1357,27 +245,31 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "08:00",
-              "11:00"
+              "00:00",
+              "02:00"
             ],
             [
-              "14:00",
-              "17:00"
+              "05:00",
+              "08:00"
             ],
             [
-              "19:00",
-              "22:00"
+              "11:00",
+              "14:00"
+            ],
+            [
+              "18:00",
+              "21:00"
             ]
           ]
         }
       },
       "revisions": 2,
-      "planFingerprint": "67fd5e16f6a221e2221d",
+      "planFingerprint": "9822ecd55f233ac412a2",
       "noScheduledOutages": [],
       "publications": [
         {
-          "publishedAt": "2026-12-11T21:50+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-12-hrudnya?lang=uk",
+          "publishedAt": "2026-12-12T22:33+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-13-hrudnya?lang=uk",
           "queues": [
             "1.1",
             "1.2",
@@ -1394,8 +286,8 @@
           ]
         },
         {
-          "publishedAt": "2026-12-12T08:50+02:00",
-          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-12-hrudnya?lang=uk",
+          "publishedAt": "2026-12-12T23:26+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-13-hrudnya?lang=uk",
           "queues": [
             "1.1",
             "1.2",
@@ -1414,149 +306,5 @@
       ]
     }
   ],
-  "changes": [
-    {
-      "date": "2026-12-07",
-      "publishedAt": "2026-12-07T09:10+02:00",
-      "detectedAt": "2026-12-07T13:59:37+02:00",
-      "revisionId": "7ae65e9543eca1f4c926",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-1?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "publishedAt": "2026-12-07T17:17+02:00",
-      "detectedAt": "2026-12-08T03:28:17+02:00",
-      "revisionId": "ad8f88c389897ba44b3a",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-7-hrudnya-3?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "publishedAt": "2026-12-08T12:37+02:00",
-      "detectedAt": "2026-12-08T14:06:08+02:00",
-      "revisionId": "6f39c3550997663e5f75",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-8-hrudnya-2?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-09T12:22+02:00",
-      "detectedAt": "2026-12-10T00:46:57+02:00",
-      "revisionId": "79ed3457a3a2e5d8e487",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-9-hrudnya?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "publishedAt": "2026-12-10T21:54+02:00",
-      "detectedAt": "2026-12-11T05:56:00+02:00",
-      "revisionId": "80abfe59a2df0dcc2d2f",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-10-hrudnya?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "publishedAt": "2026-12-11T06:35+02:00",
-      "detectedAt": "2026-12-11T22:19:08+02:00",
-      "revisionId": "caaa17b935d8e9a5ddab",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-11-hrudnya-1?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.2",
-        "5.1",
-        "5.2",
-        "6.1",
-        "6.2"
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "publishedAt": "2026-12-12T08:50+02:00",
-      "detectedAt": "2026-12-12T12:35:36+02:00",
-      "revisionId": "67fd5e16f6a221e2221d",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-12-hrudnya?lang=uk",
-      "queues": [
-        "1.1",
-        "1.2",
-        "2.1",
-        "2.2",
-        "3.1",
-        "3.2",
-        "4.1",
-        "4.2",
-        "5.1",
-        "5.2"
-      ]
-    }
-  ]
+  "changes": []
 }
