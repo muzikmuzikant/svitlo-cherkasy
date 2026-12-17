@@ -68,3 +68,14 @@ body.winter-mode .brand-period{display:inline-block;text-shadow:0 0 10px #9bd8ff
 @keyframes winterSkyFall{to{transform:translate3d(30px,115vh,0);opacity:.1}}
 @media(max-width:370px){.winter-countdown{padding:14px}.winter-countdown-values{gap:4px}.winter-countdown-values b{font-size:20px}.winter-tree-art{transform:scale(.88);margin-block:-5px}}
 @media(prefers-reduced-motion:reduce){.winter-snow{display:none!important}body.winter-mode .brand-icon::after,body.winter-mode .brand-period,.winter-greeting-overlay *,.winter-debug-panel,.winter-countdown *{animation:none!important;transition:none!important}.winter-greeting-overlay{opacity:1}.winter-tree-layer{transform:translateX(-50%) scaleY(1)}.tree-light{opacity:1}}
+
+/* DEBUG MODE is a normal app screen and follows the user's selected theme. */
+.winter-debug-overlay{display:block;overflow-y:auto;overflow-x:hidden;padding:0;background:var(--bg);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.winter-debug-screen{width:min(100%,590px);min-height:100dvh;margin:0 auto;padding:env(safe-area-inset-top,0px) 18px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:var(--bg);color:var(--ink)}
+.winter-debug-header{margin:23px 0 22px}
+.winter-debug-header .back-btn{flex:0 0 43px}
+.winter-debug-list{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.winter-debug-section-title{padding:14px 17px 9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.winter-debug-list .winter-debug-action{min-height:64px;padding:13px 17px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-size:13px;font-weight:650}
+.winter-debug-list .winter-debug-action span{color:var(--muted);font-size:22px}
+.winter-debug-note{margin:18px 4px;color:var(--muted);font-size:10px}
