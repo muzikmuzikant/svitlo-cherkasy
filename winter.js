@@ -57,7 +57,7 @@
  function initDebug(){
   if(document.documentElement.dataset.winterDebugBound==='1')return;
   document.documentElement.dataset.winterDebugBound='1';
-  let taps=0,lastTap=0;
+  let taps=0,lastTap=0,debugOpened=false;
   const reset=()=>{taps=0;lastTap=0};
   // Capture at document level so tab animations, nested SVG/span targets and
   // navigation handlers cannot swallow the secret gesture.
@@ -69,11 +69,14 @@
    const otherTab=target.closest('.bottom-nav [data-go]:not([data-go="settings"])');
    if(otherTab){reset();return}
    if(!settingsTab&&!settingsTitle)return;
+   // Once opened, the secret gesture is latched for this page session:
+   // taps 11+ must never toggle or close the debug screen.
+   if(debugOpened)return;
    const now=Date.now();
    if(lastTap&&now-lastTap>2500)taps=0;
    lastTap=now;
    taps++;
-   if(taps>=10){reset();openDebugMenu()}
+   if(taps>=10){debugOpened=true;reset();openDebugMenu()}
   },true);
  }
  function start(){
