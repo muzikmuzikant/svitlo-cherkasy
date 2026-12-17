@@ -55,12 +55,26 @@
   document.addEventListener('keydown',esc);
  }
  function initDebug(){
-  const settings=document.getElementById('settings'),navButton=document.querySelector('.bottom-nav [data-go="settings"]');
-  if(!settings||!navButton)return;
-  let taps=0;
-  navButton.addEventListener('click',()=>{taps++;if(taps>=10){taps=0;openDebugMenu()}});
-  document.querySelectorAll('.bottom-nav [data-go]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.go!=='settings')taps=0}));
-  new MutationObserver(()=>{if(settings.hidden)taps=0}).observe(settings,{attributes:true,attributeFilter:['hidden']});
+  if(document.documentElement.dataset.winterDebugBound==='1')return;
+  document.documentElement.dataset.winterDebugBound='1';
+  let taps=0,lastTap=0;
+  const reset=()=>{taps=0;lastTap=0};
+  // Capture at document level so tab animations, nested SVG/span targets and
+  // navigation handlers cannot swallow the secret gesture.
+  document.addEventListener('click',event=>{
+   const target=event.target instanceof Element?event.target:null;
+   if(!target)return;
+   const settingsTab=target.closest('.bottom-nav [data-go="settings"]');
+   const settingsTitle=target.closest('#settings .screen-header h1');
+   const otherTab=target.closest('.bottom-nav [data-go]:not([data-go="settings"])');
+   if(otherTab){reset();return}
+   if(!settingsTab&&!settingsTitle)return;
+   const now=Date.now();
+   if(lastTap&&now-lastTap>2500)taps=0;
+   lastTap=now;
+   taps++;
+   if(taps>=10){reset();openDebugMenu()}
+  },true);
  }
  function start(){
   if(winterNow()){document.body.classList.add('winter-mode');initSnow();makeCountdown();setInterval(makeCountdown,1000)}
