@@ -55,11 +55,10 @@
   document.addEventListener('keydown',esc);
  }
  function initDebug(){
-  const settings=document.getElementById('settings'),heading=settings?.querySelector('.screen-header h1');
-  if(!settings||!heading)return;
+  const settings=document.getElementById('settings'),navButton=document.querySelector('.bottom-nav [data-go="settings"]');
+  if(!settings||!navButton)return;
   let taps=0;
-  heading.classList.add('winter-debug-trigger');heading.setAttribute('aria-label','Опції');
-  heading.addEventListener('click',()=>{if(settings.hidden){taps=0;return}taps++;if(taps>=10){taps=0;openDebugMenu()}});
+  navButton.addEventListener('click',()=>{taps++;if(taps>=10){taps=0;openDebugMenu()}});
   document.querySelectorAll('.bottom-nav [data-go]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.go!=='settings')taps=0}));
   new MutationObserver(()=>{if(settings.hidden)taps=0}).observe(settings,{attributes:true,attributeFilter:['hidden']});
  }
