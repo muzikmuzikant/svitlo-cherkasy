@@ -1030,7 +1030,8 @@ async function loadLatestSchedules(){
   if(!response.ok)throw Error('Public snapshot HTTP '+response.status);
   const value=normalizeData(await response.json());
   if(!value.lastChecked)throw Error('Missing public check time');
-  if(stored?.lastChecked&&Date.parse(stored.lastChecked)>Date.parse(value.lastChecked))return {value:stored,source:'device'};
+  const cached=await storedPromise;
+  if(cached?.lastChecked&&Date.parse(cached.lastChecked)>Date.parse(value.lastChecked))return {value:cached,source:'device'};
   return {value,source:'pages-fallback'};
  }catch(error){console.warn('Public fallback unavailable; trying Beta static snapshot:',error.message)}
  try{
