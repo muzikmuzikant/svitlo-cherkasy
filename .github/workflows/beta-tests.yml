@@ -5,6 +5,8 @@ on:
     paths:
       - 'app.js'
       - 'index.html'
+      - 'winter.js'
+      - 'winter.css'
       - 'admin.html'
       - 'admin-ads.js'
       - 'admin-features.js'
