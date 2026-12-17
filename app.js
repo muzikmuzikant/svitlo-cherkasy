@@ -996,8 +996,10 @@ function mergeIndexes(live,backup,options={}){
 
 // Railway is primary, Pages is a backup, device storage is the final offline fallback.
 async function loadLatestSchedules(){
- const stored=await readCachedSchedule();
+ // Start cache recovery without making it a prerequisite for the live request.
+ const storedPromise=readCachedSchedule();
  if(navigator.onLine===false){
+  const stored=await storedPromise;
   if(stored)return {value:stored,source:'device'};
   throw Error('No saved offline schedule');
  }
@@ -1010,7 +1012,7 @@ async function loadLatestSchedules(){
   if(base.protocol!=='https:')throw Error('Railway API requires HTTPS');
   const url=new URL('/api/data/schedules.json',base);
   url.searchParams.set('t',String(Date.now()));
-  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8500);
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),4500);
   try{
    const response=await fetch(url,{cache:'no-store',signal:ctrl.signal});
    if(!response.ok)throw Error('Railway HTTP '+response.status);
@@ -1024,7 +1026,7 @@ async function loadLatestSchedules(){
  // CORS failure never blocks the PWA's own static or device backup.
  try{
   const response=await fetch('https://svitlo-cherkasy.pp.ua/data/schedules.json?fallback='+Date.now(),
-   {cache:'no-store',mode:'cors',signal:AbortSignal.timeout(6000)});
+   {cache:'no-store',mode:'cors',signal:AbortSignal.timeout(3500)});
   if(!response.ok)throw Error('Public snapshot HTTP '+response.status);
   const value=normalizeData(await response.json());
   if(!value.lastChecked)throw Error('Missing public check time');
@@ -1032,7 +1034,7 @@ async function loadLatestSchedules(){
   return {value,source:'pages-fallback'};
  }catch(error){console.warn('Public fallback unavailable; trying Beta static snapshot:',error.message)}
  try{
-  const response=await fetch('./data/schedules.json?refresh='+Date.now(),{cache:'no-store'});
+  const response=await fetch('./data/schedules.json?refresh='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(3000)});
   if(!response.ok)throw Error('Pages schedule HTTP '+response.status);
   const value=normalizeData(await response.json());
   if(stored?.lastChecked&&Date.parse(stored.lastChecked)>Date.parse(value.lastChecked||'')){
@@ -1041,6 +1043,7 @@ async function loadLatestSchedules(){
   if(response.headers.get('X-Svitlo-Cache')==='offline')return {value,source:'device'};
   return {value,source:'pages-fallback'};
  }catch(error){console.warn('Pages schedule unavailable:',error.message)}
+ const stored=await storedPromise;
  if(stored)return {value:stored,source:'device'};
  throw liveError||Error('No verified schedule snapshot');
 }
@@ -1050,6 +1053,8 @@ async function refreshData(manual=false){
  if(Date.now()-lastRefresh<7000&&!manual)return;
  lastRefresh=Date.now();
  const before=data,hadChecked=hasCheckedOnce;
+ // Keep the last confirmed timetable visible while the network refresh runs.
+ if(data.days.length&&!hasCheckedOnce){hasCheckedOnce=true;render()}
  const refreshButton=$('syncNow');if(refreshButton)refreshButton.disabled=true;
  refreshInFlight=(async()=>{
    let schedulesOk=false;
