@@ -79,3 +79,59 @@ body.winter-mode .brand-period{display:inline-block;text-shadow:0 0 10px #9bd8ff
 .winter-debug-list .winter-debug-action{min-height:64px;padding:13px 17px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-size:13px;font-weight:650}
 .winter-debug-list .winter-debug-action span{color:var(--muted);font-size:22px}
 .winter-debug-note{margin:18px 4px;color:var(--muted);font-size:10px}
+
+
+/* New Year story: a cinematic sequence about light returning to homes and the city. */
+.winter-greeting-overlay{display:block;inset:0;padding:0;overflow:hidden;background:linear-gradient(180deg,#10233d 0%,#284967 58%,#d7e8f2 100%);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.winter-story{position:relative;width:100%;height:100%;height:100dvh;min-height:540px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#10233d 0%,#294967 62%,#d9e9f2 100%)}
+.winter-story-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:max(8vh,42px);opacity:0;pointer-events:none}
+.winter-story-scene svg{display:block;width:min(100vw,520px);height:min(54vh,430px);overflow:visible;filter:drop-shadow(0 18px 30px #07172b30)}
+.winter-scene-caption{position:absolute;top:calc(max(8vh,42px) + min(54vh,430px) + 10px);width:90%;text-align:center;color:#eaf5ff;font-size:clamp(14px,3.8vw,18px);font-weight:650;letter-spacing:-.2px;text-shadow:0 2px 12px #07172b99;opacity:0;transform:translateY(12px)}
+.winter-scene-cabin{animation:winterCabinScene 13s ease-in-out both}
+.winter-scene-apartment{animation:winterApartmentScene 13s ease-in-out both}
+.winter-scene-city{animation:winterCityScene 13s ease-in-out both}
+.winter-scene-cabin .story-cabin-window{fill:#ffd77e;filter:drop-shadow(0 0 13px #ffcf70);animation:winterCabinLights 13s linear both}
+.winter-scene-cabin .lamp-glow{animation:winterLampGlow 13s linear both}
+.winter-scene-cabin .winter-scene-caption{animation:winterCaptionCabin 13s both}
+.apartment-lit-windows{opacity:0;filter:drop-shadow(0 0 7px #ffcf78);animation:winterApartmentLights 13s linear both}
+.apartment-lit-windows rect:nth-child(1){animation:winterWindowA 13s both}.apartment-lit-windows rect:nth-child(2){animation:winterWindowB 13s both}.apartment-lit-windows rect:nth-child(3){animation:winterWindowC 13s both}.apartment-lit-windows rect:nth-child(4){animation:winterWindowD 13s both}.apartment-lit-windows rect:nth-child(5){animation:winterWindowE 13s both}.apartment-lit-windows rect:nth-child(6){animation:winterWindowF 13s both}.apartment-lit-windows rect:nth-child(7){animation:winterWindowG 13s both}.apartment-lit-windows rect:nth-child(8){animation:winterWindowH 13s both}.apartment-lit-windows rect:nth-child(9){animation:winterWindowI 13s both}.apartment-lit-windows rect:nth-child(10){animation:winterWindowJ 13s both}.apartment-lit-windows rect:nth-child(11){animation:winterWindowK 13s both}.apartment-lit-windows rect:nth-child(12){animation:winterWindowL 13s both}
+.winter-scene-apartment .winter-scene-caption{animation:winterCaptionApartment 13s both}
+.city-windows{opacity:0;filter:drop-shadow(0 0 6px #ffdb8c);animation:winterCityLights 13s linear both}
+.winter-city-glow{position:absolute;top:23%;left:50%;width:100vw;height:48vw;max-height:350px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#ffdc9a28,transparent 68%);opacity:0;animation:winterCityGlow 13s both;pointer-events:none}
+.winter-scene-city .winter-scene-caption{animation:winterCaptionCity 13s both}
+.winter-story-finale{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(35px,7vh,70px) 25px max(25px,env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;opacity:0;transform:translateY(18px);animation:winterFinaleIn 13s both;overflow-y:auto;background:linear-gradient(180deg,#10243de8 0%,#183653f2 55%,#10243df5 100%)}
+.winter-finale-tree{position:relative;flex:0 0 auto;width:180px;height:220px;margin:0 auto 13px;filter:drop-shadow(0 12px 22px #07182788)}
+.winter-finale-tree .fir-layer{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(115deg,#4b9d85 0%,#176b61 48%,#0c484a 100%);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:1px solid #a6e3c35c}
+.winter-finale-tree .fir-a{top:26px;width:76px;height:75px}.winter-finale-tree .fir-b{top:58px;width:112px;height:89px}.winter-finale-tree .fir-c{top:94px;width:148px;height:93px}.winter-finale-tree .fir-d{top:130px;width:180px;height:84px}
+.winter-finale-tree:after{content:"";position:absolute;bottom:0;left:calc(50% - 8px);width:16px;height:23px;border-radius:2px;background:linear-gradient(90deg,#684638,#a17a59,#654333)}
+.winter-finale-tree .fir-star{position:absolute;z-index:2;top:0;left:calc(50% - 12px);font-size:25px;color:#ffe6a0;text-shadow:0 0 8px #ffe6a0,0 0 22px #ffdf8b;animation:winterStarPulse 2.6s ease-in-out infinite}
+.winter-finale-tree i{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#ffe7a5;box-shadow:0 0 7px 3px #ffdc8c99,0 0 17px #ffe9ae;animation:winterFinaleTwinkle 2s ease-in-out infinite alternate}
+.winter-finale-tree i:nth-of-type(1){top:75px;left:85px}.winter-finale-tree i:nth-of-type(2){top:112px;left:52px;animation-delay:.4s}.winter-finale-tree i:nth-of-type(3){top:127px;right:45px;animation-delay:.8s}.winter-finale-tree i:nth-of-type(4){top:158px;left:78px;animation-delay:1.1s}.winter-finale-tree i:nth-of-type(5){top:174px;right:38px;animation-delay:.6s}.winter-finale-tree i:nth-of-type(6){top:93px;right:57px;animation-delay:1.3s}.winter-finale-tree i:nth-of-type(7){top:186px;left:42px;animation-delay:.2s}
+.winter-finale-kicker{font-size:9px;font-weight:850;letter-spacing:.23em;color:#b6d8f1}
+.winter-story-finale h2{margin:9px 0 11px;font-size:clamp(30px,8vw,42px);line-height:1.1;letter-spacing:-1.2px;color:#fff;text-shadow:0 3px 25px #a3d7ff35}
+.winter-story-finale p{max-width:340px;margin:0;color:#d6e8f7;font-size:14px;line-height:1.65}
+.winter-story-finale>strong{margin-top:14px;color:#fff;font-size:13px}
+.winter-finale-brand{margin-top:19px;font-size:21px;font-weight:850;letter-spacing:-.8px;color:#fff}
+.winter-finale-brand>span{color:#a9d9ff}
+.winter-finale-brand small{display:block;margin-top:2px;font-size:9px;font-weight:600;letter-spacing:.08em;color:#aac5dc}
+.winter-story-finale .winter-greeting-close{margin-top:20px;padding:12px 30px;border:1px solid #d7edff66;border-radius:99px;background:#ffffff16;color:#fff;font-size:12px;font-weight:750;box-shadow:0 8px 24px #07182755}
+.winter-story-snow{position:absolute;z-index:5;inset:0;overflow:hidden;pointer-events:none}
+.winter-story-snow i{position:absolute;top:-12px;left:calc(var(--flake,1)*7.9%);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #e8f6ff99;opacity:.8;animation:winterStorySnow 5.5s linear infinite}
+.winter-story-snow i:nth-child(1){left:5%;animation-delay:-1s}.winter-story-snow i:nth-child(2){left:14%;animation-delay:-4s}.winter-story-snow i:nth-child(3){left:23%;animation-delay:-2s}.winter-story-snow i:nth-child(4){left:32%;animation-delay:-5s}.winter-story-snow i:nth-child(5){left:43%;animation-delay:-2.8s}.winter-story-snow i:nth-child(6){left:53%;animation-delay:-.7s}.winter-story-snow i:nth-child(7){left:64%;animation-delay:-3.2s}.winter-story-snow i:nth-child(8){left:74%;animation-delay:-1.8s}.winter-story-snow i:nth-child(9){left:83%;animation-delay:-4.3s}.winter-story-snow i:nth-child(10){left:92%;animation-delay:-2.2s}.winter-story-snow i:nth-child(11){left:37%;animation-delay:-3.7s}.winter-story-snow i:nth-child(12){left:69%;animation-delay:-.3s}
+@keyframes winterCabinScene{0%,27%{opacity:1}32%,100%{opacity:0}}
+@keyframes winterApartmentScene{0%,27%{opacity:0}32%,55%{opacity:1}61%,100%{opacity:0}}
+@keyframes winterCityScene{0%,55%{opacity:0}61%,80%{opacity:1}86%,100%{opacity:0}}
+@keyframes winterFinaleIn{0%,78%{opacity:0;transform:translateY(18px)}86%,100%{opacity:1;transform:none}}
+@keyframes winterCabinLights{0%,8%{opacity:.05}13%,100%{opacity:1}}
+@keyframes winterLampGlow{0%,8%{opacity:0}14%,100%{opacity:.45}}
+@keyframes winterCaptionCabin{0%,10%{opacity:0;transform:translateY(12px)}15%,27%{opacity:1;transform:none}31%,100%{opacity:0}}
+@keyframes winterApartmentLights{0%,33%{opacity:0}57%,100%{opacity:1}}
+@keyframes winterWindowA{0%,34%{opacity:0}38%,100%{opacity:1}}@keyframes winterWindowB{0%,37%{opacity:0}41%,100%{opacity:1}}@keyframes winterWindowC{0%,39%{opacity:0}44%,100%{opacity:1}}@keyframes winterWindowD{0%,42%{opacity:0}46%,100%{opacity:1}}@keyframes winterWindowE{0%,35%{opacity:0}40%,100%{opacity:1}}@keyframes winterWindowF{0%,40%{opacity:0}45%,100%{opacity:1}}@keyframes winterWindowG{0%,44%{opacity:0}48%,100%{opacity:1}}@keyframes winterWindowH{0%,47%{opacity:0}51%,100%{opacity:1}}@keyframes winterWindowI{0%,38%{opacity:0}43%,100%{opacity:1}}@keyframes winterWindowJ{0%,43%{opacity:0}48%,100%{opacity:1}}@keyframes winterWindowK{0%,49%{opacity:0}53%,100%{opacity:1}}@keyframes winterWindowL{0%,51%{opacity:0}56%,100%{opacity:1}}
+@keyframes winterCaptionApartment{0%,34%{opacity:0;transform:translateY(12px)}40%,56%{opacity:1;transform:none}60%,100%{opacity:0}}
+@keyframes winterCityLights{0%,60%{opacity:0}80%,100%{opacity:1}}
+@keyframes winterCityGlow{0%,61%{opacity:0}79%,100%{opacity:1}}
+@keyframes winterCaptionCity{0%,62%{opacity:0;transform:translateY(12px)}68%,80%{opacity:1;transform:none}85%,100%{opacity:0}}
+@keyframes winterFinaleTwinkle{from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+@keyframes winterStorySnow{to{transform:translate3d(18px,112vh,0);opacity:.1}}
+@media(max-height:700px){.winter-story-finale{padding-top:22px}.winter-finale-tree{transform:scale(.78);transform-origin:top center;margin-bottom:-28px}.winter-story-finale h2{font-size:29px}.winter-story-finale p{font-size:12px;line-height:1.45}}
+@media(prefers-reduced-motion:reduce){.winter-story-scene,.winter-story-finale,.winter-story-snow i,.winter-story *{animation:none!important;transition:none!important}.winter-story-scene{display:none}.winter-story-finale{opacity:1;transform:none}.winter-story-finale .winter-finale-tree i{opacity:1}}
