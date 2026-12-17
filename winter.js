@@ -45,7 +45,7 @@
  }
  function openDebugMenu(){
   if(document.querySelector('.winter-debug-overlay'))return;
-  const menu=overlay('winter-debug-overlay','<section class="winter-debug-panel" role="dialog" aria-modal="true" aria-labelledby="winterDebugTitle"><div class="winter-debug-top"><span>INTERNAL TOOLS</span><button type="button" class="winter-debug-close" aria-label="Закрити">×</button></div><h2 id="winterDebugTitle">DEBUG MODE</h2><p class="winter-debug-description">Приховане меню розробника</p><button type="button" class="winter-debug-action"><span>✦</span><span><b>Новорічна анімація</b><small>Переглянути святкове привітання</small></span><i>›</i></button><div class="winter-debug-footer">SVITLO CHERKASY · BETA</div></section>');
+  const menu=overlay('winter-debug-overlay','<section class="winter-debug-screen" role="dialog" aria-modal="true" aria-labelledby="winterDebugTitle"><header class="screen-header winter-debug-header"><button type="button" class="back-btn winter-debug-close" aria-label="Назад">‹</button><div><h1 id="winterDebugTitle">DEBUG MODE</h1><p>Приховані інструменти</p></div></header><div class="winter-debug-list"><div class="winter-debug-section-title">Інструменти</div><button type="button" class="setting-action winter-debug-action"><b>Новорічна анімація</b><span>›</span></button></div><p class="winter-debug-note">Службовий розділ · Beta</p></section>');
   const close=()=>menu.remove();
   menu.querySelector('.winter-debug-close').addEventListener('click',close);
   menu.addEventListener('click',e=>{if(e.target===menu)close()});
