@@ -1038,8 +1038,9 @@ async function loadLatestSchedules(){
   const response=await fetch('./data/schedules.json?refresh='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(3000)});
   if(!response.ok)throw Error('Pages schedule HTTP '+response.status);
   const value=normalizeData(await response.json());
-  if(stored?.lastChecked&&Date.parse(stored.lastChecked)>Date.parse(value.lastChecked||'')){
-   return {value:stored,source:'device'};
+  const cached=await storedPromise;
+  if(cached?.lastChecked&&Date.parse(cached.lastChecked)>Date.parse(value.lastChecked||'')){
+   return {value:cached,source:'device'};
   }
   if(response.headers.get('X-Svitlo-Cache')==='offline')return {value,source:'device'};
   return {value,source:'pages-fallback'};
