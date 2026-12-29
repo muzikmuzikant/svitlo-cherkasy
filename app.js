@@ -1117,6 +1117,21 @@ async function refreshData(manual=false){
      try{
       const apiBase=pushConfig?.apiBase;
       if(apiBase&&/^https:\/\//.test(apiBase)){
+       // Railway is the minute-by-minute source for emergency bulletins. Keep
+       // the Pages JSON as an offline/static fallback, but prefer the fresher
+       // durable Railway snapshot whenever it is available.
+       try{
+        const emergencyResponse=await fetch(apiBase.replace(/\/$/,'')+'/api/data/emergency.json',
+         {cache:'no-store',signal:AbortSignal.timeout(2100)});
+        if(emergencyResponse.ok){
+         const liveEmergency=await emergencyResponse.json();
+         const liveStamp=Date.parse(liveEmergency?.lastChecked||'');
+         const currentStamp=Date.parse(emergency?.lastChecked||'');
+         if(liveEmergency?.schemaVersion===1&&Array.isArray(liveEmergency.events)&&
+            Number.isFinite(liveStamp)&&(!Number.isFinite(currentStamp)||liveStamp>=currentStamp))
+          emergency=liveEmergency;
+        }
+       }catch(error){console.warn('Railway emergency source unavailable:',error.message)}
        const response=await fetch(apiBase.replace(/\/$/,'')+'/api/address-corrections',
         {cache:'no-store',signal:AbortSignal.timeout(2100)});
        if(!response.ok)throw Error('Address corrections HTTP '+response.status);
