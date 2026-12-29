@@ -69,26 +69,40 @@ def endpoint() -> str:
 
 
 def download_previous(session: requests.Session, base: str) -> None:
-    """Use last *published* snapshot, not the stale file in the repository.
-
-    A missing snapshot (503) is expected on the first bootstrap. A real network
-    failure must abort rather than permitting an old checkout to regress data.
-    """
+    """Restore durable Railway snapshots before importing; never regress either feed."""
     schedule = download(session, base + "/api/data/schedules.json", bootstrap=True)
     if schedule.status_code == 503:
-        LOG.info("No Railway snapshot yet; bootstrap from verified repository seed")
-        return
-    schedule.raise_for_status()
-    review = download(session, base + "/api/data/source_review.json")
-    review.raise_for_status()
-    old_schedule, old_review = schedule.json(), review.json()
-    if not isinstance(old_schedule.get("days"), list) or not old_schedule.get("lastChecked"):
-        raise RuntimeError("Railway snapshot invalid: cannot safely import")
-    if not isinstance(old_review.get("items"), list):
-        raise RuntimeError("Railway review snapshot invalid")
-    (DATA / "schedules.json").write_text(json.dumps(old_schedule, ensure_ascii=False) + "\n", encoding="utf-8")
-    (DATA / "source_review.json").write_text(json.dumps(old_review, ensure_ascii=False) + "\n", encoding="utf-8")
-    LOG.info("Restored previous Railway state checked at %s", old_schedule["lastChecked"])
+        LOG.info("No Railway schedule snapshot yet; bootstrap from repository seed")
+    else:
+        schedule.raise_for_status()
+        review = download(session, base + "/api/data/source_review.json")
+        review.raise_for_status()
+        old_schedule, old_review = schedule.json(), review.json()
+        if not isinstance(old_schedule.get("days"), list) or not old_schedule.get("lastChecked"):
+            raise RuntimeError("Railway schedule snapshot invalid: cannot safely import")
+        if not isinstance(old_review.get("items"), list):
+            raise RuntimeError("Railway review snapshot invalid")
+        (DATA / "schedules.json").write_text(json.dumps(old_schedule, ensure_ascii=False) + "\n", encoding="utf-8")
+        (DATA / "source_review.json").write_text(json.dumps(old_review, ensure_ascii=False) + "\n", encoding="utf-8")
+        LOG.info("Restored previous Railway schedule checked at %s", old_schedule["lastChecked"])
+
+    # Emergency bulletins have their own durable Railway snapshot and must be
+    # restored independently; otherwise each minute-worker restart can lose
+    # the last 48 hours of deduplication context.
+    emergency = download(session, base + "/api/data/emergency.json", bootstrap=True)
+    if emergency.status_code == 503:
+        LOG.info("No Railway emergency snapshot yet; bootstrap from repository seed")
+    else:
+        emergency.raise_for_status()
+        old_emergency = emergency.json()
+        if (old_emergency.get("schemaVersion") != 1
+                or not isinstance(old_emergency.get("events"), list)
+                or not old_emergency.get("lastChecked")):
+            raise RuntimeError("Railway emergency snapshot invalid: cannot safely import")
+        (DATA / "emergency.json").write_text(
+            json.dumps(old_emergency, ensure_ascii=False) + "\n", encoding="utf-8")
+        LOG.info("Restored previous Railway emergency state checked at %s",
+                 old_emergency["lastChecked"])
 
 
 def import_official() -> None:
@@ -96,6 +110,70 @@ def import_official() -> None:
     # a second parser or any speculative outage schedule synthesis.
     subprocess.run([sys.executable, str(ROOT / "scripts" / "update_data.py"), "--schedules-only"],
                    cwd=ROOT, timeout=220, check=True, stderr=subprocess.STDOUT)
+
+
+def import_emergency() -> None:
+    """Run the same conservative emergency parser used by the public importer."""
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "update_data.py"), "--emergency-only"],
+                   cwd=ROOT, timeout=120, check=True, stderr=subprocess.STDOUT)
+
+
+def already_published_emergency(session: requests.Session, base: str, checked: str) -> dict | None:
+    """Confirm a bulletin POST whose acknowledgement was lost after commit."""
+    try:
+        response = session.get(base + "/api/data/emergency.json", timeout=TIMEOUT)
+        if response.status_code != 200:
+            return None
+        state = response.json()
+        if state.get("lastChecked") == checked:
+            return {"ok": True, **state}
+    except (requests.exceptions.RequestException, ValueError, TypeError, AttributeError):
+        pass
+    return None
+
+
+def publish_emergency(session: requests.Session, base: str, secret: str) -> dict:
+    emergency = json.loads((DATA / "emergency.json").read_text(encoding="utf-8"))
+    if (emergency.get("schemaVersion") != 1
+            or not isinstance(emergency.get("events"), list)
+            or not emergency.get("lastChecked")):
+        raise RuntimeError("Emergency importer did not produce a valid bulletin")
+    checked = emergency["lastChecked"]
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            result = session.post(base + "/api/internal/emergency", json={"emergency": emergency},
+                                  headers={"Authorization": "Bearer " + secret},
+                                  timeout=(7, 20))
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as error:
+            confirmed = already_published_emergency(session, base, checked)
+            if confirmed:
+                LOG.info("Emergency publication committed despite disconnected acknowledgement")
+                return confirmed
+            if attempt == len(RETRY_DELAYS):
+                raise RuntimeError("Railway emergency publication unreachable after %d attempts" %
+                                   (attempt + 1)) from error
+            LOG.warning("Emergency publication disconnected; retry %d/%d (%s)",
+                        attempt + 1, len(RETRY_DELAYS), type(error).__name__)
+        else:
+            if result.status_code == 200:
+                body = result.json()
+                if body.get("ok") is not True or body.get("lastChecked") != checked:
+                    raise RuntimeError("Railway emergency publication acknowledgement mismatch")
+                return body
+            if result.status_code not in TRANSIENT_HTTP:
+                raise RuntimeError("Railway emergency publication rejected (HTTP %s): %s" %
+                                   (result.status_code, result.text[:350]))
+            confirmed = already_published_emergency(session, base, checked)
+            if confirmed:
+                LOG.info("Emergency publication committed despite temporary HTTP %d", result.status_code)
+                return confirmed
+            if attempt == len(RETRY_DELAYS):
+                raise RuntimeError("Railway emergency publication returned HTTP %d after %d attempts" %
+                                   (result.status_code, attempt + 1))
+            LOG.warning("Emergency publication HTTP %d; retry %d/%d",
+                        result.status_code, attempt + 1, len(RETRY_DELAYS))
+        time.sleep(RETRY_DELAYS[attempt])
+    raise RuntimeError("Railway emergency publication retries exhausted")
 
 
 def publish(session: requests.Session, base: str, secret: str) -> dict:
@@ -156,7 +234,17 @@ def main() -> int:
         download_previous(session, base)
         import_official()
         result = publish(session, base, secret)
-    LOG.info("Published checked=%s, verified days=%s, review pending=%s",
+        # Emergency notices are a separate feed. Publish them directly to the
+        # Railway durable API every minute; GitHub scheduled workflows are only
+        # a secondary mirror and must not be the delivery-critical path.
+        try:
+            import_emergency()
+            emergency_result = publish_emergency(session, base, secret)
+            LOG.info("Emergency bulletin checked=%s events=%s",
+                     emergency_result["lastChecked"], emergency_result.get("count"))
+        except Exception:
+            LOG.exception("Emergency bulletin check/publish failed; previous Railway bulletin remains active")
+    LOG.info("Published schedule checked=%s, verified days=%s, review pending=%s",
              result["lastChecked"], result["verifiedDays"], result["reviewPending"])
     return 0
 
