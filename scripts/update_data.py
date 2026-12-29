@@ -1320,9 +1320,16 @@ def update_emergency(session,now=None):
             if event:entries.append(event)
         except (requests.RequestException,ValueError) as e:LOG.warning('Emergency article failed %s: %s',url,e)
     # Keep recent bulletins only, never treat source unavailability as 'all clear'.
-    events={item['id']:item for item in old.get('events',[]) if item.get('id') and
+    # The same CMS bulletin can appear under several URL aliases (including a
+    # numbered edit slug). Deduplicate by its normalized title and publication
+    # timestamp so one operator notice cannot fan out as multiple alerts.
+    def bulletin_key(item):
+        title=normalize(item.get('title',''))
+        stamp=item.get('publishedAt','')
+        return (title,stamp) if title and stamp else ('id',item.get('id'))
+    events={bulletin_key(item):item for item in old.get('events',[]) if item.get('id') and
             item.get('publishedAt','') >= (now-timedelta(hours=48)).isoformat(timespec='minutes')}
-    events.update({e['id']:e for e in entries})
+    events.update({bulletin_key(e):e for e in entries})
     result={'schemaVersion':1,'lastChecked':now.isoformat(timespec='seconds'),
             'source':BASE+'/media','events':sorted(events.values(),key=lambda x:x['publishedAt'],reverse=True)[:30]}
     atomic_write(out,result)
