@@ -73,7 +73,9 @@ def test_update_emergency_reads_current_media_center(monkeypatch, tmp_path):
         requested.append(url)
         if url == 'https://www.cherkasyoblenergo.com/media':
             return listing
-        return page('Запроваджено аварійні відключення')
+        if url.endswith('/media/emergency'):
+            return page('Запроваджено аварійні відключення')
+        return page('Звичайне повідомлення оператора')
 
     monkeypatch.setattr(importer, 'fetch', fake_fetch)
     result = update_emergency(object(), NOW)
