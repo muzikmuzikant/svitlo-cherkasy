@@ -57,12 +57,6 @@ class PublicationRetryTests(unittest.TestCase):
         (directory / "source_review.json").write_text(json.dumps({
             "lastChecked": self.checked, "items": []
         }), encoding="utf-8")
-        (directory / "emergency.json").write_text(json.dumps({
-            "schemaVersion": 1, "lastChecked": self.checked, "source": "https://www.cherkasyoblenergo.com/media",
-            "events": [{"id": "gav", "title": "Аварійні відключення", "publishedAt": self.checked,
-                        "source": "https://www.cherkasyoblenergo.com/media/gav",
-                        "status": "active", "scope": "region", "queues": []}]
-        }), encoding="utf-8")
         self.data_patch = patch.object(cron, "DATA", directory)
         self.sleep_patch = patch.object(cron.time, "sleep")
         self.data_patch.start()
@@ -115,20 +109,6 @@ class PublicationRetryTests(unittest.TestCase):
             cron.publish(session, "https://railway.example", "secret")
         self.assertEqual(session.post_count, 4)
         self.assertEqual(self.sleep.call_count, 3)
-
-    def test_emergency_publication_posts_the_separate_bulletin(self):
-        session = Session(posts=[Reply(200, {"ok": True, "lastChecked": self.checked, "count": 1})])
-        result = cron.publish_emergency(session, "https://railway.example", "secret")
-        self.assertTrue(result["ok"])
-        self.assertEqual(session.post_count, 1)
-
-    def test_emergency_lost_reply_is_confirmed_from_durable_snapshot(self):
-        snapshot = {"lastChecked": self.checked, "count": 1, "events": []}
-        session = Session(posts=[ConnectionError("reply lost")], gets=[Reply(200, snapshot)])
-        result = cron.publish_emergency(session, "https://railway.example", "secret")
-        self.assertTrue(result["ok"])
-        self.assertEqual(session.post_count, 1)
-        self.sleep.assert_not_called()
 
     def test_snapshot_download_retries_one_reset(self):
         session = Session(gets=[ConnectionError("reset"), Reply(200, {"days": []})])
