@@ -193,7 +193,9 @@ def test_spaced_and_normal_queue_label_duplicate_is_rejected():
 def test_december_8_latest_official_snapshot_matches_all_twelve_queues():
     import json
     from pathlib import Path
-    document = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'schedules.json').read_text('utf8'))
+    # Keep this historical regression independent of the rolling live snapshot,
+    # which intentionally retains only the current schedule days.
+    document = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'december_8_latest_schedules.json').read_text('utf8'))
     day = next(item for item in document['days'] if item['date'] == '2026-12-08')
     assert day['publishedAt'] == '2026-12-08T12:37+02:00'
     expected = {
