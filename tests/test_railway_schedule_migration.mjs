@@ -67,6 +67,15 @@ test('worker uses established official importer and fails before publishing if s
  assert.match(py,/result\.status_code != 200/);
  assert.match(read('Dockerfile.schedule-cron'),/python:3\.12-slim/);
 });
+test('PWA prefers the minute-updated Railway emergency bulletin with static fallback',()=>{
+ const app=read('app.js');
+ assert.match(app,/\/api\/data\/emergency\.json/);
+ assert.match(app,/liveEmergency\?\.schemaVersion===1/);
+ assert.match(app,/Number\.isFinite\(liveStamp\)/);
+ const server=read('push-server/server.js');
+ assert.match(server,/requestPath==='\/api\/data\/emergency\.json'/);
+ assert.match(server,/officialEmergency\.update\(body\.emergency\)/);
+});
 test('backend does not expose subscriber secrets or internal upload endpoint to clients',()=>{
  const server=read('push-server/server.js');
  assert.match(server,/\/api\/data\/status/);
