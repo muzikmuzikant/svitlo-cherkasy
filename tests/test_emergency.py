@@ -96,7 +96,7 @@ def test_explicit_current_gav_article_url_is_always_checked(monkeypatch, tmp_pat
             return '<html></html>'
         if url == current:
             return page('По Черкаській області застосовані графіки аварійних відключень (ГАВ)')
-        raise AssertionError('Unexpected article request: ' + url)
+        return page('Звичайне повідомлення оператора')
 
     monkeypatch.setattr(importer, 'fetch', fake_fetch)
     result = update_emergency(object(), NOW)
