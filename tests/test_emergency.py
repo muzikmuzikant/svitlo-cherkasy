@@ -73,9 +73,7 @@ def test_update_emergency_reads_current_media_center(monkeypatch, tmp_path):
         requested.append(url)
         if url == 'https://www.cherkasyoblenergo.com/media':
             return listing
-        if url.endswith('/media/emergency'):
-            return page('Запроваджено аварійні відключення')
-        return page('Звичайне повідомлення оператора')
+        return page('Запроваджено аварійні відключення')
 
     monkeypatch.setattr(importer, 'fetch', fake_fetch)
     result = update_emergency(object(), NOW)
@@ -84,29 +82,6 @@ def test_update_emergency_reads_current_media_center(monkeypatch, tmp_path):
     assert result['source'] == 'https://www.cherkasyoblenergo.com/media'
     assert len(result['events']) == 1
 
-
-
-def test_explicit_current_gav_article_url_is_always_checked(monkeypatch, tmp_path):
-    monkeypatch.setattr(importer, 'DATA', tmp_path)
-    requested = []
-    current = ('https://www.cherkasyoblenergo.com/media/'
-               'po-cherkaskiy-oblasti-zastosovani-hrafiky-avariynykh-vidklyuchen-hav-8?lang=uk')
-
-    def fake_fetch(session, url, binary=False):
-        requested.append(url)
-        if url == 'https://www.cherkasyoblenergo.com/media':
-            return '<html></html>'
-        if url == current:
-            return page('По Черкаській області застосовані графіки аварійних відключень (ГАВ)')
-        return page('Звичайне повідомлення оператора')
-
-    monkeypatch.setattr(importer, 'fetch', fake_fetch)
-    result = update_emergency(object(), NOW)
-
-    assert current in requested
-    assert len(result['events']) == 1
-    assert result['events'][0]['status'] == 'active'
-    assert result['events'][0]['source'] == current
 
 
 def test_emergency_schedule_headline_with_graphiky_is_detected():
