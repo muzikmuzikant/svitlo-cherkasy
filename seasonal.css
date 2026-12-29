@@ -1,26 +1,22 @@
-/* New Year decorations. Kept visual-only and above app content, below native dialogs. */
+/* New Year decorations. The garland is a compact inline SVG so it stays crisp,
+   bounded to the header, and does not depend on blur/filter effects. */
 .viewport{position:relative}
 .topbar{position:relative;z-index:11;overflow:visible}
 .topbar::before{
- content:"";position:absolute;left:-18px;right:-18px;top:0;height:22px;
- pointer-events:none;z-index:5;opacity:.98;
- background:
-  radial-gradient(circle at 3% 13px,#f8d77a 0 3px,transparent 4px),
-  radial-gradient(circle at 10% 9px,#9ed8ff 0 2.8px,transparent 4px),
-  radial-gradient(circle at 18% 13px,#f5a9b5 0 2.8px,transparent 4px),
-  radial-gradient(circle at 26% 9px,#f8d77a 0 3px,transparent 4px),
-  radial-gradient(circle at 34% 13px,#a9e8c2 0 2.8px,transparent 4px),
-  radial-gradient(circle at 42% 9px,#9ed8ff 0 2.8px,transparent 4px),
-  radial-gradient(circle at 50% 13px,#f8d77a 0 3px,transparent 4px),
-  radial-gradient(circle at 58% 9px,#f5a9b5 0 2.8px,transparent 4px),
-  radial-gradient(circle at 66% 13px,#a9e8c2 0 2.8px,transparent 4px),
-  radial-gradient(circle at 74% 9px,#f8d77a 0 3px,transparent 4px),
-  radial-gradient(circle at 82% 13px,#9ed8ff 0 2.8px,transparent 4px),
-  radial-gradient(circle at 90% 9px,#f5a9b5 0 2.8px,transparent 4px),
-  radial-gradient(circle at 97% 13px,#f8d77a 0 3px,transparent 4px),
-  linear-gradient(176deg,transparent 0 5px,#8b98a8 5.5px 7px,transparent 7.5px);
- filter:drop-shadow(0 1px 1px #52677a55);
+ content:"";
+ position:absolute;
+ z-index:4;
+ pointer-events:none;
+ top:0;
+ left:0;
+ right:0;
+ height:34px;
+ background-repeat:no-repeat;
+ background-position:center top;
+ background-size:100% 34px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 42' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q75 28 150 27 T300 17 T450 7 T600 4' fill='none' stroke='%23788798' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23788798' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M42 15v7 M112 27v5 M184 26v6 M258 20v6 M330 14v7 M402 10v7 M474 6v7 M548 4v7'/%3E%3C/g%3E%3Cg stroke-width='1.4'%3E%3Cpath d='M37 23q5-5 10 0l-1 7q-4 5-8 0z' fill='%23f6c85f' stroke='%23c18c2d'/%3E%3Cpath d='M107 31q5-5 10 0l-1 7q-4 5-8 0z' fill='%237fc8f5' stroke='%234c91c1'/%3E%3Cpath d='M179 32q5-5 10 0l-1 7q-4 5-8 0z' fill='%23ef9aa9' stroke='%23c46c7c'/%3E%3Cpath d='M253 26q5-5 10 0l-1 7q-4 5-8 0z' fill='%23f6c85f' stroke='%23c18c2d'/%3E%3Cpath d='M325 21q5-5 10 0l-1 7q-4 5-8 0z' fill='%2398d7b1' stroke='%23569c70'/%3E%3Cpath d='M397 17q5-5 10 0l-1 7q-4 5-8 0z' fill='%237fc8f5' stroke='%234c91c1'/%3E%3Cpath d='M469 13q5-5 10 0l-1 7q-4 5-8 0z' fill='%23ef9aa9' stroke='%23c46c7c'/%3E%3Cpath d='M543 11q5-5 10 0l-1 7q-4 5-8 0z' fill='%23f6c85f' stroke='%23c18c2d'/%3E%3C/g%3E%3C/svg%3E");
 }
+.topbar>*{position:relative;z-index:5}
 .viewport::after{
  content:"";position:fixed;inset:0;z-index:10;pointer-events:none;
  background-image:
@@ -56,7 +52,4 @@
  to{transform:translate3d(-1.5vw,7vh,0)}
 }
 :root[data-theme="dark"] .viewport::after{opacity:.78}
-:root[data-theme="dark"] .topbar::before{opacity:.9}
-@media(prefers-reduced-motion:reduce){
- .viewport::after{animation:none}
-}
+@media(prefers-reduced-motion:reduce){.viewport::after{animation:none}}
