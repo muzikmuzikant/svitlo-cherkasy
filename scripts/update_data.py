@@ -1306,7 +1306,13 @@ def update_emergency(session,now=None):
     entries=[]
     # Explicitly retain the current operator bulletin supplied and verified by the project owner.
     # Keep it in the normal freshness window so it cannot resurrect old alerts.
-    seed_urls=['https://www.cherkasyoblenergo.com/media/po-cherkaskiy-oblasti-zastosovani-hrafiky-avariynykh-vidklyuchen-hav?lang=uk']
+    seed_urls=[
+        # Current article URL supplied by the operator; the CMS appends numeric
+        # suffixes when the same bulletin is republished or edited.
+        'https://www.cherkasyoblenergo.com/media/po-cherkaskiy-oblasti-zastosovani-hrafiky-avariynykh-vidklyuchen-hav-8?lang=uk',
+        # Keep the original canonical slug as a compatibility fallback.
+        'https://www.cherkasyoblenergo.com/media/po-cherkaskiy-oblasti-zastosovani-hrafiky-avariynykh-vidklyuchen-hav?lang=uk',
+    ]
     candidates=list(dict.fromkeys(seed_urls + emergency_link_candidates(listing)))
     for url in candidates[:40]:
         try:
