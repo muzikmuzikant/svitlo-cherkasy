@@ -940,3 +940,6 @@ body{overflow-wrap:break-word}
 .beta-ad-content{height:auto;min-height:79px;align-items:center;overflow:visible;box-sizing:border-box}
 .beta-ad-content>div{min-width:0;flex:1 1 auto;align-content:center}
 .beta-ad-content small{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}
+
+/* Seasonal brand mark uses the same vector logo in the app header and boot screen. */
+.brand-icon img,.app-boot-logo img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:contain}
