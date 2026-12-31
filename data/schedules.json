@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastChecked": "2026-12-31T10:35:31+02:00",
+  "lastChecked": "2026-12-31T18:42:02+02:00",
   "reviewPending": false,
   "unresolvedDates": [],
   "confirmedNoScheduleDates": [
@@ -747,16 +747,16 @@
     },
     {
       "date": "2026-12-31",
-      "publishedAt": "2026-12-31T07:58+02:00",
-      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya?lang=uk",
+      "publishedAt": "2026-12-31T16:53+02:00",
+      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-3?lang=uk",
       "verified": true,
       "queues": {
         "1.1": {
           "knownFrom": "00:00",
           "off": [
             [
-              "08:30",
-              "10:00"
+              "20:00",
+              "22:00"
             ]
           ]
         },
@@ -764,8 +764,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "08:30",
-              "10:00"
+              "19:00",
+              "22:00"
             ]
           ]
         },
@@ -773,8 +773,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "08:30",
-              "10:00"
+              "18:00",
+              "21:00"
             ]
           ]
         },
@@ -782,8 +782,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "08:30",
-              "10:00"
+              "19:00",
+              "22:00"
             ]
           ]
         },
@@ -791,8 +791,12 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "12:00"
+              "16:00",
+              "18:00"
+            ],
+            [
+              "22:00",
+              "24:00"
             ]
           ]
         },
@@ -800,8 +804,12 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "12:00"
+              "16:00",
+              "18:00"
+            ],
+            [
+              "21:00",
+              "24:00"
             ]
           ]
         },
@@ -809,8 +817,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "12:00"
+              "20:00",
+              "22:00"
             ]
           ]
         },
@@ -818,8 +826,12 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "10:00",
-              "12:00"
+              "16:00",
+              "19:00"
+            ],
+            [
+              "21:00",
+              "24:00"
             ]
           ]
         },
@@ -827,8 +839,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "14:00"
+              "16:00",
+              "19:00"
             ]
           ]
         },
@@ -836,8 +848,8 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "14:00"
+              "17:00",
+              "21:00"
             ]
           ]
         },
@@ -845,8 +857,12 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "14:00"
+              "18:00",
+              "20:00"
+            ],
+            [
+              "22:00",
+              "24:00"
             ]
           ]
         },
@@ -854,19 +870,86 @@
           "knownFrom": "00:00",
           "off": [
             [
-              "12:00",
-              "14:00"
+              "17:00",
+              "20:00"
             ]
           ]
         }
       },
-      "revisions": 1,
-      "planFingerprint": "9255fa63447f162b0692",
+      "revisions": 5,
+      "planFingerprint": "b4e1670df9afe770ece0",
       "noScheduledOutages": [],
       "publications": [
         {
           "publishedAt": "2026-12-31T07:58+02:00",
           "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya?lang=uk",
+          "queues": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "publishedAt": "2026-12-31T11:50+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya?lang=uk",
+          "queues": [
+            "1.1",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "publishedAt": "2026-12-31T15:53+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-1?lang=uk",
+          "queues": [
+            "1.1",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1"
+          ]
+        },
+        {
+          "publishedAt": "2026-12-31T16:38+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-2?lang=uk",
+          "queues": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "2.2",
+            "3.1",
+            "3.2",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "publishedAt": "2026-12-31T16:53+02:00",
+          "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-3?lang=uk",
           "queues": [
             "1.1",
             "1.2",
@@ -902,6 +985,27 @@
         "4.2",
         "5.1",
         "5.2",
+        "6.2"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T16:53+02:00",
+      "detectedAt": "2026-12-31T18:42:02+02:00",
+      "revisionId": "b4e1670df9afe770ece0",
+      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-3?lang=uk",
+      "queues": [
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "6.1",
         "6.2"
       ]
     }
